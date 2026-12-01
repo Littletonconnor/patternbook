@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { ReactNode } from "react";
 
-import type { DiagramKind } from "@/content/types";
+import type { DiagramSketchName } from "@/content/types";
 import { colors } from "@/tokens/tokens.stylex";
 
 const styles = stylex.create({
@@ -153,7 +153,7 @@ function Meter() {
   );
 }
 
-const byKind: Record<DiagramKind, () => ReactNode> = {
+const bySketch: Record<DiagramSketchName, () => ReactNode> = {
   playground: Playground,
   race: Race,
   timeline: Timeline,
@@ -162,7 +162,7 @@ const byKind: Record<DiagramKind, () => ReactNode> = {
   meter: Meter,
 };
 
-export function DiagramSketch({ kind }: { kind: DiagramKind }) {
-  const Sketch = byKind[kind];
+export function DiagramSketch({ sketch }: { sketch: DiagramSketchName }) {
+  const Sketch = bySketch[sketch];
   return <Sketch />;
 }

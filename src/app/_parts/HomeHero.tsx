@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { ArrowRight } from "lucide-react";
 
-import { firstLesson, topics, totals } from "@/content/catalog";
+import { firstLesson, lessons, topics } from "@/content/catalog";
 import { lessonHref } from "@/content/types";
 import { colors, space } from "@/tokens/tokens.stylex";
 import { type } from "@/tokens/typography";
@@ -42,8 +42,6 @@ const styles = stylex.create({
 });
 
 export function HomeHero() {
-  const all = totals();
-  const hours = Math.round(all.minutes / 60);
   return (
     <section {...stylex.props(styles.hero)}>
       <div {...stylex.props(styles.intro)}>
@@ -69,8 +67,7 @@ export function HomeHero() {
         </div>
         <div {...stylex.props(type.number, styles.facts)}>
           <span>{topics.length} topics</span>
-          <span>{all.lessons} lessons</span>
-          <span>about {hours} hours</span>
+          <span>{lessons.length} lessons</span>
         </div>
       </div>
       <HeroDiagram />

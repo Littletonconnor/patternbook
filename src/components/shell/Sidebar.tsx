@@ -7,18 +7,17 @@ import { useState } from "react";
 import { lessonSlugFromPath } from "@/content/catalog";
 import type { LessonSlug, TopicSlug } from "@/content/catalog";
 import type { Lesson, Topic } from "@/content/types";
-import { levelFilterOptions, setLevelFilter, useLevelFilter } from "@/hooks/useLevelFilter";
-import type { LevelFilter } from "@/hooks/useLevelFilter";
 import { useReadLessons } from "@/hooks/useReadLessons";
-import { colors, radius, space } from "@/tokens/tokens.stylex";
+import { colors, space } from "@/tokens/tokens.stylex";
 import { type } from "@/tokens/typography";
-import { ToggleGroup } from "@/ui/ToggleGroup";
 
+import { SidebarFilter } from "./SidebarFilter";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarTopic } from "./SidebarTopic";
 
 const styles = stylex.create({
   aside: {
+    gap: space.s3,
     boxSizing: "border-box",
     display: "flex",
     flexDirection: "column",
@@ -27,23 +26,6 @@ const styles = stylex.create({
     paddingBottom: space.s4,
     paddingTop: space.s4,
     width: "100%",
-  },
-  filter: {
-    borderRadius: radius.control,
-    backgroundColor: colors.sunken,
-    flexShrink: 0,
-    marginInlineEnd: space.s3,
-    scrollbarColor: `${colors.line} transparent`,
-    scrollbarWidth: "thin",
-    marginBottom: space.s2,
-    overflowX: "auto",
-    overscrollBehaviorX: "contain",
-  },
-  empty: {
-    margin: 0,
-    paddingBlock: space.s2,
-    paddingInline: 10,
-    color: colors.inkMuted,
   },
   topics: {
     gap: 1,
@@ -57,42 +39,50 @@ const styles = stylex.create({
     minHeight: 0,
     overflowY: "auto",
   },
-  count: {
-    margin: 0,
-    overflow: "hidden",
-    paddingInline: 10,
-    color: colors.inkMuted,
+  empty: { margin: 0, paddingBlock: space.s2, paddingInline: 10, color: colors.inkMuted },
+  footer: {
+    gap: space.s2,
+    paddingInline: space.s2,
+    display: "flex",
+    flexDirection: "column",
     flexShrink: 0,
     marginInlineEnd: space.s3,
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
     borderTopColor: colors.line,
     borderTopStyle: "solid",
     borderTopWidth: 1,
-    marginTop: space.s3,
     paddingTop: space.s3,
   },
+  counts: { margin: 0, color: colors.inkMuted, display: "flex", justifyContent: "space-between" },
+  track: { borderRadius: 1, backgroundColor: colors.line, height: 2 },
+  fill: { borderRadius: 1, backgroundColor: colors.ink, height: 2 },
+});
+
+const progress = stylex.create({
+  width: (share: number) => ({ width: `${share * 100}%` }),
 });
 
 type SidebarProps = {
   topics: readonly Topic[];
   currentSlug?: LessonSlug;
-  closable?: boolean;
 };
 
-type VisibleTopic = { topic: Topic; lessons: readonly Lesson[] };
+type VisibleTopic = { topic: Topic; number: number; lessons: readonly Lesson[] };
 
-function visibleTopics(topics: readonly Topic[], level: LevelFilter): VisibleTopic[] {
+function visibleTopics(topics: readonly Topic[], query: string): VisibleTopic[] {
+  const needle = query.trim().toLowerCase();
   return topics
-    .map((topic) => ({
+    .map((topic, i) => ({
       topic,
-      lessons: level === "all" ? topic.lessons : topic.lessons.filter((l) => l.level === level),
+      number: i + 1,
+      lessons: needle
+        ? topic.lessons.filter((lesson) => lesson.title.toLowerCase().includes(needle))
+        : topic.lessons,
     }))
     .filter((t) => t.lessons.length > 0);
 }
 
-function countLessons(visible: readonly VisibleTopic[], read: ReadonlySet<LessonSlug>) {
-  const lessons = visible.flatMap((t) => t.lessons);
+function countLessons(topics: readonly Topic[], read: ReadonlySet<LessonSlug>) {
+  const lessons = topics.flatMap((t) => t.lessons);
   return { total: lessons.length, read: lessons.filter((l) => read.has(l.slug)).length };
 }
 
@@ -124,46 +114,51 @@ function useOpenTopics(topics: readonly Topic[], currentSlug: LessonSlug | undef
   return { open, toggle, collapseAll: () => setOpen(new Set()) };
 }
 
-export function Sidebar({ topics, currentSlug: slugProp, closable = false }: SidebarProps) {
+export function Sidebar({ topics, currentSlug: slugProp }: SidebarProps) {
   const { read } = useReadLessons();
-  const level = useLevelFilter();
   const pathname = usePathname();
   const currentSlug = slugProp ?? lessonSlugFromPath(pathname);
   const { open, toggle, collapseAll } = useOpenTopics(topics, currentSlug);
-  const visible = visibleTopics(topics, level);
-  const counts = countLessons(visible, read);
+  const [query, setQuery] = useState("");
+  const filtering = query.trim() !== "";
+  const visible = visibleTopics(topics, query);
+  const counts = countLessons(topics, read);
 
   return (
     <aside aria-label="Lessons" {...stylex.props(styles.aside)}>
-      <SidebarHeader canCollapse={open.size > 0} onCollapseAll={collapseAll} closable={closable} />
-      <div {...stylex.props(styles.filter)}>
-        <ToggleGroup
-          aria-label="Filter lessons by level"
-          size="small"
-          options={levelFilterOptions}
-          value={level}
-          onValueChange={setLevelFilter}
-        />
-      </div>
+      <SidebarHeader canCollapse={open.size > 0} onCollapseAll={collapseAll} />
+      <SidebarFilter value={query} onChange={setQuery} />
       <nav {...stylex.props(styles.topics)}>
-        {visible.length === 0 && (
-          <p {...stylex.props(type.ui, styles.empty)}>No lessons at this level yet.</p>
-        )}
-        {visible.map(({ topic, lessons }) => (
+        {visible.length === 0 && <p {...stylex.props(type.ui, styles.empty)}>No lessons match.</p>}
+        {visible.map(({ topic, number, lessons }) => (
           <SidebarTopic
             key={topic.slug}
             topic={topic}
+            number={number}
             lessons={lessons}
-            open={open.has(topic.slug)}
+            open={filtering || open.has(topic.slug)}
             onOpenChange={(next) => toggle(topic.slug, next)}
             currentSlug={currentSlug}
             read={read}
           />
         ))}
       </nav>
-      <p {...stylex.props(type.tag, styles.count)}>
-        {visible.length} topics · {counts.total} lessons · {counts.read} read
-      </p>
+      <div {...stylex.props(styles.footer)}>
+        <p {...stylex.props(type.tag, styles.counts)}>
+          <span>
+            {counts.read} of {counts.total} read
+          </span>
+          <span>{topics.length} topics</span>
+        </p>
+        <div aria-hidden="true" {...stylex.props(styles.track)}>
+          <div
+            {...stylex.props(
+              styles.fill,
+              progress.width(counts.total === 0 ? 0 : counts.read / counts.total),
+            )}
+          />
+        </div>
+      </div>
     </aside>
   );
 }

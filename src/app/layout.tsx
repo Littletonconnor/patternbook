@@ -2,7 +2,6 @@ import * as stylex from "@stylexjs/stylex";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import { sidebarScript } from "@/hooks/sidebarScript";
 import { palette } from "@/tokens/palette";
 import { colors } from "@/tokens/tokens.stylex";
 import { type } from "@/tokens/typography";
@@ -50,9 +49,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: sidebarScript }} />
-      </head>
       <body {...stylex.props(type.body, styles.body)}>
         <div {...stylex.props(styles.root)}>{children}</div>
       </body>

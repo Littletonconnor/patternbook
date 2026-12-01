@@ -2,12 +2,10 @@ import * as stylex from "@stylexjs/stylex";
 import { ArrowRight } from "lucide-react";
 
 import { DiagramSketch } from "@/components/catalog/DiagramSketch";
-import { diagramKinds } from "@/content/diagrams";
 import { lessonHref } from "@/content/types";
 import type { Diagram, Lesson } from "@/content/types";
 import { colors, space } from "@/tokens/tokens.stylex";
 import { type } from "@/tokens/typography";
-import { Badge } from "@/ui/Badge";
 import { CardLink } from "@/ui/CardLink";
 import { Icon } from "@/ui/Icon";
 
@@ -23,7 +21,6 @@ const styles = stylex.create({
     paddingTop: space.s3,
   },
   number: { color: colors.inkMuted, position: "absolute", left: space.s3, top: 10 },
-  kind: { position: "absolute", right: space.s3, top: space.s2 },
   text: {
     gap: 6,
     paddingInline: 18,
@@ -60,10 +57,7 @@ export function DiagramCard({ diagram, lesson }: DiagramCardProps) {
     <CardLink href={lessonHref(lesson)} padding="none">
       <div {...stylex.props(styles.stage)}>
         <span {...stylex.props(type.labelSmall, styles.number)}>Diagram {diagram.number}</span>
-        <span {...stylex.props(styles.kind)}>
-          <Badge tone="kind">{diagramKinds[diagram.kind]}</Badge>
-        </span>
-        <DiagramSketch kind={diagram.kind} />
+        <DiagramSketch sketch={diagram.sketch} />
       </div>
       <div {...stylex.props(styles.text)}>
         <span {...stylex.props(type.body, styles.title)}>{diagram.title}</span>

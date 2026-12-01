@@ -10,7 +10,6 @@ import { topics } from "@/content/catalog";
 import { measure, space } from "@/tokens/tokens.stylex";
 
 import { SidebarColumns } from "./SidebarColumns";
-import { SidebarToggle } from "./SidebarToggle";
 
 const WIDE = "@media (min-width: 768px)";
 const RAIL = "@media (min-width: 1180px)";
@@ -61,9 +60,9 @@ export function LessonLayout({ rail = [], children }: LessonLayoutProps) {
   return (
     <div {...stylex.props(styles.page)}>
       <div {...stylex.props(styles.topBar)}>
-        <TopBar current="lessons" drawer={sidebar} start={<SidebarToggle />} fluid />
+        <TopBar current="lessons" drawer={sidebar} fluid />
       </div>
-      <SidebarColumns sidebar={<Sidebar topics={topics} closable />}>
+      <SidebarColumns sidebar={<Sidebar topics={topics} />}>
         <main {...stylex.props(styles.main)}>
           <div {...stylex.props(styles.container)}>
             <div {...stylex.props(styles.content)}>{children}</div>

@@ -75,7 +75,7 @@ export const radius = stylex.defineVars({
 });
 
 export const measure = stylex.defineVars({
-  sidebar: "240px",
+  sidebar: "280px",
   prose: "720px",
   diagram: "960px",
   lesson: "1120px",

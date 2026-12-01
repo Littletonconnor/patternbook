@@ -50,7 +50,7 @@ const radii = [
 ] as const;
 
 const measures = [
-  { token: "sidebar", px: 240, share: "25%", color: colors.lineStrong },
+  { token: "sidebar", px: 280, share: "25%", color: colors.lineStrong },
   { token: "prose", px: 680, share: "71%", color: colors.ink },
   { token: "diagram", px: 960, share: "100%", color: colors.signal },
   { token: "rail", px: 200, share: "21%", color: colors.lineStrong },

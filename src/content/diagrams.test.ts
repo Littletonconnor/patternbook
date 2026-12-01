@@ -22,6 +22,6 @@ test("each diagram is numbered after its lesson, as <lesson>.<n>", () => {
 
 test("diagramLesson returns the lesson the diagram belongs to", () => {
   expect(
-    diagramLesson({ number: "2.1", kind: "flow", title: "Resolve a name", lesson: "dns" }),
+    diagramLesson({ number: "2.1", sketch: "flow", title: "Resolve a name", lesson: "dns" }),
   ).toBe(lessonBySlug("dns"));
 });

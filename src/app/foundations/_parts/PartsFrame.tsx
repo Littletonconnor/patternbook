@@ -12,7 +12,7 @@ import { Preview } from "./StateMatrix";
 
 const styles = stylex.create({
   bleed: { marginBlock: `calc(-1 * ${space.s6})`, marginInline: `calc(-1 * ${space.s6})` },
-  sidebar: { width: 268 },
+  sidebar: { width: 280 },
 });
 
 export function TopBarPart() {
@@ -34,10 +34,6 @@ export function TopBarPart() {
             "Brand",
             "22 × 22 mark: 1.5px ink border, radius 5, lineStrong dot grid, one 7px signal dot · wordmark type.control at 600",
           ],
-          [
-            "Search",
-            "32 high · surface · 1px line · inkMuted · Kbd ⌘K · opens a command menu later",
-          ],
           ["Phone", "below 768px the nav becomes a ghost menu IconButton that opens the Drawer"],
         ]}
       />
@@ -58,13 +54,20 @@ export function SidebarPart() {
           ["Props", "topics · currentSlug: its topic opens on load"],
           [
             "Width",
-            "measure.sidebar + padding 20 12 24 16 · 1px line right border · the page layout makes it sticky",
+            "measure.sidebar (280) · 1px line right border · fixed: sticky under the top bar, no resize or hide",
           ],
-          ["Order", "topics (Collapsible) · footer count"],
-          ["Topics", "count shows lessons when closed, read/total when open"],
+          ["Order", "Contents label · filter · topics (Collapsible) · read count and progress bar"],
+          [
+            "Filter",
+            "matches lesson titles, opens every topic with a match · / focuses it, Esc clears",
+          ],
+          [
+            "Topics",
+            "01–17 in type.tag · count when closed, read/total when open · chevron at the end",
+          ],
           [
             "Rows",
-            "read: sound tick · current: line bg, 500 · hover: sunken · planned: inkMuted, Soon badge, not a link",
+            "on a 1px line guide · marker 1.2 in type.tag, sound tick when read · current: line bg, 500, 2px ink tick on the guide · planned: inkMuted, not a link",
           ],
           [
             "Read state",

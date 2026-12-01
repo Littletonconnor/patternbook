@@ -1,14 +1,13 @@
 import { ImageResponse } from "next/og";
 
 import { OgCard, ogSize } from "@/components/shell/OgCard";
-import { lessons, topics, totals } from "@/content/catalog";
+import { lessons, topics } from "@/content/catalog";
 
 export const alt = "Patternbook: short lessons on common software engineering problems";
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  const hours = Math.round(totals().minutes / 60);
   return new ImageResponse(
     <OgCard
       eyebrow="Lessons with interactive diagrams"
@@ -18,7 +17,6 @@ export default function Image() {
         <>
           <span>{topics.length} topics</span>
           <span>{lessons.length} lessons</span>
-          <span>about {hours} hours</span>
         </>
       }
     />,

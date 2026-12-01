@@ -1,7 +1,6 @@
 import { expect, test } from "vitest";
 
 import {
-  formatMinutes,
   isLessonSlug,
   lessonBySlug,
   lessonSlugFromPath,
@@ -10,7 +9,6 @@ import {
   starterLessons,
   topicOf,
   topics,
-  totals,
 } from "./catalog";
 
 test("lesson numbers run from 1 with no gaps, in catalog order", () => {
@@ -40,13 +38,6 @@ test("topic slugs are unique and never reuse a lesson slug", () => {
 test("slugs are lowercase words joined by hyphens", () => {
   for (const { slug } of [...topics, ...lessons]) {
     expect(slug, `slug "${slug}"`).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-  }
-});
-
-test("every lesson takes a positive whole number of minutes", () => {
-  for (const lesson of lessons) {
-    expect(Number.isInteger(lesson.minutes), `lesson "${lesson.slug}"`).toBe(true);
-    expect(lesson.minutes, `lesson "${lesson.slug}"`).toBeGreaterThan(0);
   }
 });
 
@@ -90,23 +81,4 @@ test("isLessonSlug accepts catalog slugs only", () => {
   expect(isLessonSlug("dns")).toBe(true);
   expect(isLessonSlug("how-the-web-works")).toBe(false);
   expect(isLessonSlug("DNS")).toBe(false);
-});
-
-test.each([
-  [0, "0 min"],
-  [7, "7 min"],
-  [59, "59 min"],
-  [60, "1h 00m"],
-  [61, "1h 01m"],
-  [135, "2h 15m"],
-])("formatMinutes(%i) is %s", (minutes, expected) => {
-  expect(formatMinutes(minutes)).toBe(expected);
-});
-
-test("totals counts lessons and adds up their minutes", () => {
-  expect(totals([])).toEqual({ lessons: 0, minutes: 0 });
-  expect(totals([lessonBySlug("dns"), lessonBySlug("tcp-ports-and-tls")])).toEqual({
-    lessons: 2,
-    minutes: 15,
-  });
 });

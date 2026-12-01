@@ -1,7 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
-import { ChevronsDownUp, PanelLeftClose } from "lucide-react";
+import { ChevronsDownUp } from "lucide-react";
 
-import { toggleSidebar } from "@/hooks/useSidebar";
 import { colors, space } from "@/tokens/tokens.stylex";
 import { type } from "@/tokens/typography";
 import { Icon } from "@/ui/Icon";
@@ -48,13 +47,12 @@ const styles = stylex.create({
 type SidebarHeaderProps = {
   canCollapse: boolean;
   onCollapseAll: () => void;
-  closable: boolean;
 };
 
-export function SidebarHeader({ canCollapse, onCollapseAll, closable }: SidebarHeaderProps) {
+export function SidebarHeader({ canCollapse, onCollapseAll }: SidebarHeaderProps) {
   return (
     <div {...stylex.props(styles.head)}>
-      <span {...stylex.props(type.labelSmall)}>Topics</span>
+      <span {...stylex.props(type.labelSmall)}>Contents</span>
       <div {...stylex.props(styles.actions)}>
         <Tooltip label="Collapse all topics">
           <button
@@ -67,19 +65,6 @@ export function SidebarHeader({ canCollapse, onCollapseAll, closable }: SidebarH
             <Icon icon={ChevronsDownUp} size={14} />
           </button>
         </Tooltip>
-        {closable && (
-          <Tooltip label="Hide sidebar" shortcut="⌘\">
-            <button
-              type="button"
-              aria-label="Hide sidebar"
-              aria-controls="lesson-sidebar"
-              onClick={toggleSidebar}
-              {...stylex.props(styles.collapseAll)}
-            >
-              <Icon icon={PanelLeftClose} size={14} />
-            </button>
-          </Tooltip>
-        )}
       </div>
     </div>
   );

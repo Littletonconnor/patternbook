@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { formatMinutes, topics, totals } from "@/content/catalog";
+import { topics } from "@/content/catalog";
 import { lessonHref } from "@/content/types";
 import { colors, space } from "@/tokens/tokens.stylex";
 import { type } from "@/tokens/typography";
@@ -34,7 +34,6 @@ export function TopicList() {
   return (
     <ul {...stylex.props(styles.grid)}>
       {topics.map((topic, i) => {
-        const { lessons, minutes } = totals(topic.lessons);
         return (
           <li key={topic.slug} {...stylex.props(styles.item)}>
             <RowLink href={lessonHref(topic.lessons[0])}>
@@ -46,7 +45,7 @@ export function TopicList() {
                 <span {...stylex.props(type.small, styles.blurb)}>{topic.description}</span>
               </span>
               <span {...stylex.props(type.number, styles.meta)}>
-                {lessons} · {formatMinutes(minutes)}
+                {topic.lessons.length} lessons
               </span>
             </RowLink>
           </li>

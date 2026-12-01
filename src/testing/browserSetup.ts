@@ -10,7 +10,6 @@ beforeEach(async () => {
     const name = cookie.split("=")[0]?.trim() ?? "";
     document.cookie = `${name}=; max-age=0; path=/`;
   }
-  delete root.dataset.sidebar;
   root.removeAttribute("style");
   window.scrollTo(0, 0);
   await page.viewport(1280, 800);

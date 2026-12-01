@@ -3,8 +3,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { useState } from "react";
 
-import { diagramKinds } from "@/content/diagrams";
-import type { Diagram, DiagramKind, Lesson } from "@/content/types";
+import type { Diagram, Lesson, Topic } from "@/content/types";
 import { colors, space } from "@/tokens/tokens.stylex";
 import { type } from "@/tokens/typography";
 import { ToggleGroup } from "@/ui/ToggleGroup";
@@ -27,26 +26,24 @@ const styles = stylex.create({
   },
 });
 
-type Entry = { diagram: Diagram; lesson: Pick<Lesson, "number" | "slug" | "title"> };
-
-type Filter = "all" | DiagramKind;
-
-function isDiagramKind(key: string): key is DiagramKind {
-  return Object.hasOwn(diagramKinds, key);
-}
+type Entry = {
+  diagram: Diagram;
+  lesson: Pick<Lesson, "number" | "slug" | "title">;
+  topic: Pick<Topic, "slug" | "title">;
+};
 
 export function DiagramIndex({ entries }: { entries: readonly Entry[] }) {
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<string>("all");
 
-  const kinds = Object.keys(diagramKinds)
-    .filter(isDiagramKind)
-    .filter((kind) => entries.some((entry) => entry.diagram.kind === kind));
+  const topics = entries
+    .map((entry) => entry.topic)
+    .filter((topic, i, all) => all.findIndex((t) => t.slug === topic.slug) === i);
   const options = [
-    { value: "all" as const, label: "All", count: entries.length },
-    ...kinds.map((kind) => ({
-      value: kind,
-      label: diagramKinds[kind],
-      count: entries.filter((entry) => entry.diagram.kind === kind).length,
+    { value: "all", label: "All", count: entries.length },
+    ...topics.map((topic) => ({
+      value: topic.slug,
+      label: topic.title,
+      count: entries.filter((entry) => entry.topic.slug === topic.slug).length,
     })),
   ].map(({ value, label, count }) => ({
     value,
@@ -58,13 +55,13 @@ export function DiagramIndex({ entries }: { entries: readonly Entry[] }) {
     ),
   }));
 
-  const shown = entries.filter((entry) => filter === "all" || entry.diagram.kind === filter);
+  const shown = entries.filter((entry) => filter === "all" || entry.topic.slug === filter);
 
   return (
     <div {...stylex.props(styles.root)}>
       <div {...stylex.props(styles.filter)}>
         <ToggleGroup
-          aria-label="Filter by kind"
+          aria-label="Filter by topic"
           options={options}
           value={filter}
           onValueChange={setFilter}

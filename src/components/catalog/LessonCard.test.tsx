@@ -11,18 +11,15 @@ const lesson = {
   slug: "dns",
   title: "DNS",
   hook: "The internet's phone book, and its caches.",
-  level: "foundations",
-  minutes: 7,
 } as const;
 
 const card = page.getByRole("link", { name: /DNS/ });
 
-test("links to the lesson and shows its number, length, level and hook", async () => {
+test("links to the lesson and shows its number and hook", async () => {
   await render(<LessonCard lesson={lesson} />);
 
   await expect.element(card).toHaveAttribute("href", "/lessons/dns");
-  await expect.element(card.getByText("2 · 7 min")).toBeVisible();
-  await expect.element(card.getByText("Foundations")).toBeVisible();
+  await expect.element(card.getByText("Lesson 2")).toBeVisible();
   await expect.element(card.getByText("The internet's phone book, and its caches.")).toBeVisible();
 });
 

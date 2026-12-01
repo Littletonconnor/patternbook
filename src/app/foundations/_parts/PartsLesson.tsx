@@ -41,7 +41,7 @@ export function LessonHeaderPart() {
             "Text",
             "eyebrow type.label · title type.display, balanced · lede type.lede (new, 18/28) inkSoft",
           ],
-          ["Meta", "level Badge, minutes, diagrams, languages · type.number inkMuted · gap 8 × 16"],
+          ["Meta", "diagrams, languages · type.number inkMuted · gap 8 × 16"],
         ]}
       />
     </Card>
@@ -64,7 +64,7 @@ export function LessonCardPart() {
           ["Box", "surface · 1px line · radius.frame · padding 12 · the whole card is one link"],
           [
             "Thumbnail",
-            "140 high · sunken with a 16px dot grid · number and minutes top-left · Read badge bottom-right",
+            "140 high · sunken with a 16px dot grid · lesson number top-left · Read badge bottom-right",
           ],
           ["Hover", "border lineStrong · title underlined"],
           ["Grid", "LessonGrid: auto-fill, min 260, gap 16"],

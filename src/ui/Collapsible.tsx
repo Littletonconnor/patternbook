@@ -64,21 +64,26 @@ export function Collapsible(props: Unstyled<ComponentProps<typeof BaseCollapsibl
 
 type TriggerProps = Unstyled<ComponentProps<typeof BaseCollapsible.Trigger>> & {
   meta?: ReactNode;
+  chevron?: "start" | "end";
 };
 
-export function CollapsibleTrigger({ children, meta, ...props }: TriggerProps) {
+export function CollapsibleTrigger({ children, meta, chevron = "start", ...props }: TriggerProps) {
+  const icon = (
+    <span {...stylex.props(styles.chevron)}>
+      <Icon icon={ChevronRight} size={12} />
+    </span>
+  );
   return (
     <BaseCollapsible.Trigger
       {...props}
       {...stylex.props(type.ui, styles.trigger, stylex.defaultMarker())}
     >
-      <span {...stylex.props(styles.chevron)}>
-        <Icon icon={ChevronRight} size={12} />
-      </span>
+      {chevron === "start" && icon}
       {children}
       {meta !== undefined && meta !== null && (
         <span {...stylex.props(type.number, styles.meta)}>{meta}</span>
       )}
+      {chevron === "end" && icon}
     </BaseCollapsible.Trigger>
   );
 }

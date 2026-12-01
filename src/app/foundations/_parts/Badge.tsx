@@ -24,17 +24,6 @@ export function BadgeExample() {
             ),
           },
           {
-            name: "level",
-            use: "Lesson header and cards",
-            example: (
-              <>
-                <Badge level="foundations" />
-                <Badge level="core" />
-                <Badge level="advanced" />
-              </>
-            ),
-          },
-          {
             name: "kind",
             use: "Diagrams page",
             example: (
@@ -49,17 +38,13 @@ export function BadgeExample() {
       <Specs
         rows={[
           ["Status", "Built: src/ui/Badge.tsx, a plain span"],
-          [
-            "Props",
-            "tone: neutral (default) | read | new | kind · or level: foundations | core | advanced (fills in its own name)",
-          ],
+          ["Props", "tone: neutral (default) | read | new | kind · children: the label"],
           ["Text", "type.tag (Geist Mono 11/16, 500) · never uppercase"],
           ["Box", "padding 2 × 7 · radius.mark · 1px border, transparent unless noted"],
           [
             "Tones",
             "neutral sunken / inkSoft · read soundWash / soundInk · new signalWash / signalInk",
           ],
-          ["Level", "Foundations ink fill · Core inkSoft fill · Advanced surface, ink border"],
           ["Kind", "transparent, lineStrong border, ink text"],
         ]}
       />
@@ -72,7 +57,7 @@ export function KbdExample() {
     <Card title="Kbd">
       <ExampleRows
         rows={[
-          { name: "shortcut", use: "Search trigger", example: <Kbd>⌘K</Kbd> },
+          { name: "shortcut", use: "Keyboard shortcuts", example: <Kbd>⌘K</Kbd> },
           {
             name: "keys",
             use: "Diagram controls",

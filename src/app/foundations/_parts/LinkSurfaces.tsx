@@ -24,7 +24,7 @@ function preview(state: PreviewState) {
 }
 
 const cardRows = [
-  { name: "default", use: "Lesson cards, level cards, pager" },
+  { name: "default", use: "Lesson cards, pager" },
   { name: "none", use: "Diagram cards with an edge-to-edge stage" },
 ] as const;
 

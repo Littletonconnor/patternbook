@@ -6,11 +6,10 @@ import { Thumbnail } from "@/components/catalog/Thumbnail";
 import { Footer } from "@/components/shell/Footer";
 import { Sidebar } from "@/components/shell/Sidebar";
 import { TopBar } from "@/components/shell/TopBar";
-import { formatMinutes, starterLessons, topics, totals } from "@/content/catalog";
+import { lessons, starterLessons, topics } from "@/content/catalog";
 import { measure, space } from "@/tokens/tokens.stylex";
 
 import { HomeHero } from "./_parts/HomeHero";
-import { LevelCards } from "./_parts/LevelCards";
 import { TopicList } from "./_parts/TopicList";
 
 const WIDE = "@media (min-width: 768px)";
@@ -39,9 +38,6 @@ const styles = stylex.create({
 });
 
 export default function Home() {
-  const all = totals();
-  const starters = totals(starterLessons);
-
   return (
     <div {...stylex.props(styles.page)}>
       <div {...stylex.props(styles.topBar)}>
@@ -53,7 +49,7 @@ export default function Home() {
         <section {...stylex.props(styles.section)}>
           <SectionHead
             title="Starter lessons"
-            meta={`${starters.lessons} lessons · ${formatMinutes(starters.minutes)}`}
+            meta={`${starterLessons.length} lessons`}
             description="Self-contained lessons on problems most codebases run into early. Each diagram shows the bug happening, then lets you switch on the fix and run it again."
           />
           <div {...stylex.props(styles.starters)}>
@@ -67,18 +63,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section {...stylex.props(styles.section)}>
-          <SectionHead
-            title="By level"
-            description="Every lesson has a level. Foundations covers the layers underneath: HTTP, browser rendering, the shell and Git. Core covers the patterns used in everyday application code. Advanced covers behavior under load, partial failure and scale. To work through everything in order, finish one level across all topics before starting the next."
-          />
-          <LevelCards />
-        </section>
-
         <section id="topics" {...stylex.props(styles.section)}>
           <SectionHead
             title="All topics"
-            meta={`${topics.length} topics · ${all.lessons} lessons`}
+            meta={`${topics.length} topics · ${lessons.length} lessons`}
             description="Each topic is self-contained. Lessons within a topic go from the basic mechanism to its edge cases."
           />
           <TopicList />

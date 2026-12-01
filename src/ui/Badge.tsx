@@ -26,28 +26,8 @@ const tones = stylex.create({
   kind: { borderColor: colors.lineStrong, backgroundColor: "transparent", color: colors.ink },
 });
 
-const levels = stylex.create({
-  foundations: { borderColor: colors.ink, backgroundColor: colors.ink, color: colors.paper },
-  core: { borderColor: colors.inkSoft, backgroundColor: colors.inkSoft, color: colors.paper },
-  advanced: { borderColor: colors.ink, backgroundColor: colors.surface, color: colors.ink },
-});
+type BadgeProps = { tone?: keyof typeof tones; children: ReactNode };
 
-export type Level = keyof typeof levels;
-
-const levelNames: Record<Level, string> = {
-  foundations: "Foundations",
-  core: "Core",
-  advanced: "Advanced",
-};
-
-type BadgeProps =
-  | { tone?: keyof typeof tones; level?: never; children: ReactNode }
-  | { level: Level; tone?: never; children?: ReactNode };
-
-export function Badge({ tone = "neutral", level, children }: BadgeProps) {
-  return (
-    <span {...stylex.props(type.tag, styles.base, level ? levels[level] : tones[tone])}>
-      {children ?? (level && levelNames[level])}
-    </span>
-  );
+export function Badge({ tone = "neutral", children }: BadgeProps) {
+  return <span {...stylex.props(type.tag, styles.base, tones[tone])}>{children}</span>;
 }

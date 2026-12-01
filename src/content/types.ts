@@ -9,7 +9,6 @@ type LessonFields = {
   title: string;
   hook: string;
   level: Level;
-  minutes: number;
   status: LessonStatus;
   starter?: boolean;
 };
@@ -37,11 +36,11 @@ export function lessonHref(lesson: Pick<Lesson, "slug">) {
   return `/lessons/${lesson.slug}` as const;
 }
 
-export type DiagramKind = "playground" | "race" | "timeline" | "flow" | "structure" | "meter";
+export type DiagramSketchName = "playground" | "race" | "timeline" | "flow" | "structure" | "meter";
 
 export type Diagram = {
   number: string;
-  kind: DiagramKind;
+  sketch: DiagramSketchName;
   title: string;
   lesson: LessonSlug;
 };

@@ -66,7 +66,7 @@ const styles = stylex.create({
   muted: { color: colors.inkMuted },
 });
 
-const items = ["Foundations", "Core", "Advanced"];
+const items = ["How the web works", "Git", "Databases"];
 
 export function Elevation() {
   return (

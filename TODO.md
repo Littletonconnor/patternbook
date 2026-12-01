@@ -17,11 +17,11 @@ The part that matters most. Board 02.
 
 ## Sidebar redesign
 
-The current sidebar doesn't work well yet. Decide what to change before building.
+Contents design from canvas board 04: numbered topics, a lesson filter, lessons on a guide line, read count and progress bar. Fixed width, no resize or hide.
 
-- [ ] Review the current sidebar and list what isn't working
-- [ ] New design on the canvas (board 03)
-- [ ] Build it. Collapse buttons use `src/ui` parts instead of custom styles
+- [x] Pick a direction on the canvas (board 04 Sidebar)
+- [x] Build it
+- [x] Remove the level filter, level badges and lesson minutes
 
 ## 8. First lesson
 
@@ -95,7 +95,7 @@ Base UI parts styled with tokens. No app knowledge. Board 04.
 - [x] Link (inline and standalone)
 - [x] Badge (level badges: Foundations, Core, Advanced; kind badges)
 - [x] Kbd
-- [x] ToggleGroup (used by the level filter and diagram controls)
+- [x] ToggleGroup (used by diagram controls)
 - [x] Tabs (used by code blocks)
 - [x] Switch
 - [x] Slider
@@ -109,9 +109,9 @@ Base UI parts styled with tokens. No app knowledge. Board 04.
 The sidebar, homepage and pager all read the same list.
 
 - [x] Source: typed file, `src/content/catalog.ts`
-- [x] Types: Topic, Lesson (number, slug, title, level, minutes, status)
+- [x] Types: Topic, Lesson (number, slug, title, level, status)
 - [x] All 16 topics and 83 lessons entered
-- [x] Helpers: lesson by slug, previous and next, lessons by level, totals
+- [x] Helpers: lesson by slug, previous and next, totals
 
 ### 3. App shell
 
@@ -120,7 +120,7 @@ Board 03 shows the shell around a lesson.
 - [x] Header / top bar: wordmark, nav links (Lessons, Diagrams, About), theme hint
 - [x] Sidebar: collapsible topics, only the current topic open
 - [x] Sidebar: lesson rows with number, title, read tick, current state
-- [x] Sidebar: footer count ("16 topics · 83 lessons · 2 read")
+- [x] Sidebar: footer read count and progress bar
 - [x] Layout: sidebar + content + "On this page" rail at the measure widths
 - [x] Mobile: sidebar becomes a drawer, rail hides
 - [x] Footer
@@ -134,7 +134,6 @@ Board 00.
 - [x] Hero diagram placeholder (static for now, real diagram in phase 6)
 - [x] LessonCard component with mini-diagram thumbnail slot
 - [x] "Good places to start": the five starter lessons
-- [x] Three level cards
 - [x] "Everything, by topic" list of all 16 topics
 
 ### 5. Lesson components (`src/components`)
@@ -145,7 +144,7 @@ Everything a lesson page needs apart from diagrams. Boards 03 and 04.
 - [x] Decide how lessons are written: MDX (deps installed: `@next/mdx`, `@mdx-js/loader`, `@mdx-js/react`, `@types/mdx`)
 - [x] Wire up MDX: `@next/mdx` in `next.config.ts`, `mdx-components.tsx` mapping headings, paragraphs, lists, code and tables to the Prose parts and CodeBlock
 - [x] Lesson route renders the MDX file for a slug, falling back to the "Coming soon" body when none exists. A lesson is `src/content/lessons/<slug>/index.mdx` plus one line in `src/content/lessons/registry.ts`
-- [x] Lesson header: topic, number, title, level badge, minutes
+- [x] Lesson header: topic, number, title
 - [x] Prose styles: headings, paragraphs, lists, inline code
 - [x] Callout
 - [x] CodeBlock with tabs and syntax highlighting (Shiki, on the server)
@@ -207,7 +206,7 @@ Design: [RFC 0005: Tests](rfc/0005-tests.md), with placement from [RFC 0002 part
 
 - [x] Vitest (Node, random order, no retries, no `.only`, mocks and globals restored after each test). `test` runs once, `test:related` runs the tests for changed files, `test:rules` runs only the lint rule tests
 - [x] `test` and `test:count` are the last steps of `verify`
-- [x] Playwright end-to-end tests in `e2e/<journey>.e2e.ts` (`npm run test:e2e`, builds and starts the site, `.only` forbidden, no retries): reading lessons in order, the not found page, and the level filter
+- [x] Playwright end-to-end tests in `e2e/<journey>.e2e.ts` (`npm run test:e2e`, builds and starts the site, `.only` forbidden, no retries): reading lessons in order and the not found page
 - [x] Lint for tests: no focused, skipped or commented-out tests, every test asserts, no conditional assertions, no module mocks, no snapshots, one runner, test files named `*.test.ts`, `*.test.tsx` or `*.test.mts`
 - [x] Lint for placement: shipped code can't import tests, `*.fixture.*` or `src/testing`; tests follow their folder's import rules; `src/testing` may import any layer; `e2e/` imports nothing from `src`
 - [x] Structure check: a test needs a source file of the same name beside it, `.e2e.ts` files live in `e2e/`, fixtures sit beside a test or in `src/testing`; tests and fixtures are skipped by the route, `_parts` and area size checks. Split into pure functions (`scripts/structure.mts`, `scripts/testPlacement.mts`) with tests
@@ -216,12 +215,12 @@ Design: [RFC 0005: Tests](rfc/0005-tests.md), with placement from [RFC 0002 part
 - [x] Every local lint rule has `RuleTester` tests with accepted and rejected samples and the exact message (shared tester in `lint/rules/ruleTester.fixture.mts`)
 - [x] `new:rule` also creates the rule's test file
 - [x] Data invariants: lesson numbers 1 to N with no gaps, unique slugs, topics and lessons agree, starter lessons exist, diagrams numbered after their lesson, glossary terms unique, every lesson folder registered and every published lesson has a source
-- [x] Logic: `formatMinutes`, `lessonSlugFromPath`, `neighbours`, `totals`, `headingId`, generator name and insert helpers
-- [x] Component tests in a real browser: `*.test.tsx` runs as a separate Vitest project in Chromium through Playwright, with StyleX compiled by `@stylexjs/unplugin`. Storage, cookies, the sidebar state on `<html>`, scroll and the 1280×800 viewport reset before each test (`src/testing/browserSetup.ts`)
-- [x] Component tests for every component with behaviour of its own: mark as read and feedback, the sidebar (current topic open, links for published lessons, level filter and its empty state, collapse all, read counts), code tabs (switching and copying), the page rail (current heading while scrolling, hidden below 1180px), lesson cards (details and the Read badge), the diagram index filter, the top bar (current section, phone menu) and hiding, showing and resizing the sidebar (button, `⌘\`, keyboard). The `src/ui` wrappers are covered through these rather than on their own
+- [x] Logic: `lessonSlugFromPath`, `neighbours`, `headingId`, generator name and insert helpers
+- [x] Component tests in a real browser: `*.test.tsx` runs as a separate Vitest project in Chromium through Playwright, with StyleX compiled by `@stylexjs/unplugin`. Storage, cookies, scroll and the 1280×800 viewport reset before each test (`src/testing/browserSetup.ts`)
+- [x] Component tests for every component with behaviour of its own: mark as read and feedback, the sidebar (current topic open, links for published lessons, filter, collapse all, read counts), code tabs (switching and copying), the page rail (current heading while scrolling, hidden below 1180px), lesson cards (details and the Read badge), the diagram index filter, the top bar (current section, phone menu). The `src/ui` wrappers are covered through these rather than on their own
 - [x] `AGENTS.md` check (`npm run agents`, in `verify`): at most 150 lines, and every file path mentioned in a code span exists next to the file or at the repository root
 - [x] Unknown lesson URLs: kept at status 200 (the page streams before the slug is checked), with an end-to-end test that the not found page carries `noindex`
-- [x] Parser tests in `src/hooks` for the stored read lessons, level filter and sidebar state: accepted and rejected examples, plus property-based tests (fast-check) that any stored value parses to a valid result or to nothing, and that every value written reads back unchanged. `clampWidth` always gives a whole number within the limits
+- [x] Parser tests in `src/hooks` for the stored read lessons: accepted and rejected examples, plus property-based tests (fast-check) that any stored value parses to a valid result or to nothing, and that every value written reads back unchanged.
 
 ### Shadows
 

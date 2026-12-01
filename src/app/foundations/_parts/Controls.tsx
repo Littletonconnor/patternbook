@@ -27,11 +27,11 @@ const modes = [
   { value: "both", label: "Both" },
 ] as const;
 
-const levels = [
+const kinds = [
   { value: "all", label: "All" },
-  { value: "foundations", label: "Foundations" },
-  { value: "core", label: "Core" },
-  { value: "advanced", label: "Advanced" },
+  { value: "race", label: "Race" },
+  { value: "timeline", label: "Timeline" },
+  { value: "flow", label: "Flow" },
 ] as const;
 
 export function ToggleGroupExample() {
@@ -57,10 +57,10 @@ export function ToggleGroupExample() {
           },
           {
             name: "small",
-            use: "Sidebar level filter",
+            use: "Compact filters",
             example: (
               <div {...stylex.props(styles.wide)}>
-                <ToggleGroup aria-label="Level" size="small" options={levels} />
+                <ToggleGroup aria-label="Kind" size="small" options={kinds} />
               </div>
             ),
           },

@@ -1,4 +1,4 @@
-import type { Lesson, Level, Topic, TopicEntry } from "./types";
+import type { Lesson, Topic, TopicEntry } from "./types";
 
 const entries = [
   {
@@ -12,7 +12,6 @@ const entries = [
         title: "What happens when you type a URL",
         hook: "Every hop, from keypress to pixels.",
         level: "foundations",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -21,7 +20,6 @@ const entries = [
         title: "DNS",
         hook: "The internet's phone book, and its caches.",
         level: "foundations",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -30,7 +28,6 @@ const entries = [
         title: "TCP, ports and TLS",
         hook: "Why a secure connection needs a handshake before the first byte.",
         level: "foundations",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -39,7 +36,6 @@ const entries = [
         title: "HTTP requests and responses",
         hook: "Methods, status codes and headers: the whole conversation in plain text.",
         level: "foundations",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -48,7 +44,6 @@ const entries = [
         title: "How the browser renders a page",
         hook: "From HTML bytes to pixels, and what blocks the way.",
         level: "foundations",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -57,7 +52,6 @@ const entries = [
         title: "The event loop",
         hook: "Why setTimeout(fn, 0) doesn't run right away.",
         level: "foundations",
-        minutes: 10,
         status: "planned",
       },
     ],
@@ -73,7 +67,6 @@ const entries = [
         title: "What the shell actually does",
         hook: "From keystrokes to a running program.",
         level: "foundations",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -82,7 +75,6 @@ const entries = [
         title: "Processes, fork and exec",
         hook: "How one program becomes two.",
         level: "foundations",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -91,7 +83,6 @@ const entries = [
         title: "File descriptors and pipes",
         hook: "What the | in a shell command really connects.",
         level: "foundations",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -100,7 +91,6 @@ const entries = [
         title: "Permissions",
         hook: "Reading rwxr-xr-x without guessing.",
         level: "foundations",
-        minutes: 5,
         status: "planned",
       },
       {
@@ -109,7 +99,6 @@ const entries = [
         title: "Signals",
         hook: "What Ctrl+C sends, and who hears it.",
         level: "foundations",
-        minutes: 5,
         status: "planned",
       },
       {
@@ -118,7 +107,6 @@ const entries = [
         title: "Environment variables and config",
         hook: "Why it works on your machine and nowhere else.",
         level: "foundations",
-        minutes: 7,
         status: "planned",
       },
     ],
@@ -134,7 +122,6 @@ const entries = [
         title: "Git is a graph of snapshots",
         hook: "Commits, branches and HEAD are just pointers.",
         level: "foundations",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -143,7 +130,6 @@ const entries = [
         title: "Merge, rebase and conflicts",
         hook: "Two histories, one branch, and what to do when they disagree.",
         level: "foundations",
-        minutes: 8,
         status: "planned",
       },
     ],
@@ -159,7 +145,6 @@ const entries = [
         title: "Responsive layout",
         hook: "One layout that holds up from a phone to a wide monitor.",
         level: "foundations",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -168,7 +153,6 @@ const entries = [
         title: "Accessibility basics",
         hook: "Semantic HTML, labels and contrast: the 80% that matters.",
         level: "foundations",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -177,7 +161,6 @@ const entries = [
         title: "Focus management and keyboard navigation",
         hook: "Where focus goes when a dialog closes.",
         level: "foundations",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -186,7 +169,6 @@ const entries = [
         title: "Where state should live",
         hook: "Local, lifted, global, in the URL, or on the server.",
         level: "foundations",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -195,7 +177,6 @@ const entries = [
         title: "Forms and validation timing",
         hook: "When to tell someone they made a mistake.",
         level: "foundations",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -204,7 +185,6 @@ const entries = [
         title: "Loading, empty and error states",
         hook: "Skeletons, spinners, and when to show nothing at all.",
         level: "foundations",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -213,7 +193,6 @@ const entries = [
         title: "Undo instead of confirm dialogs",
         hook: 'Why "Are you sure?" is usually the wrong question.',
         level: "core",
-        minutes: 5,
         status: "planned",
       },
     ],
@@ -229,7 +208,6 @@ const entries = [
         title: "Caching and stale-while-revalidate",
         hook: "Show something now, fix it in a moment.",
         level: "core",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -238,7 +216,6 @@ const entries = [
         title: "Request deduplication",
         hook: "Ten components ask for the same data. Send one request.",
         level: "core",
-        minutes: 5,
         status: "planned",
       },
       {
@@ -247,7 +224,6 @@ const entries = [
         title: "Race conditions and cancellation",
         hook: "The slow response that overwrote the fast one.",
         level: "core",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -256,7 +232,6 @@ const entries = [
         title: "Debounce vs throttle",
         hook: "Two ways to ignore most of a flood of events.",
         level: "core",
-        minutes: 7,
         status: "planned",
         starter: true,
       },
@@ -266,7 +241,6 @@ const entries = [
         title: "Search as you type",
         hook: "Debounce, cancellation and caching working together.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -275,7 +249,6 @@ const entries = [
         title: "Optimistic updates and rollback",
         hook: "Pretend it worked, and recover gracefully when it didn't.",
         level: "core",
-        minutes: 8,
         status: "planned",
         starter: true,
       },
@@ -285,7 +258,6 @@ const entries = [
         title: "Infinite scroll and virtualization",
         hook: "Rendering 10,000 rows without melting the browser.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
         starter: true,
       },
@@ -295,7 +267,6 @@ const entries = [
         title: "Prefetching",
         hook: "Loading the next page before anyone asks for it.",
         level: "advanced",
-        minutes: 5,
         status: "planned",
       },
     ],
@@ -311,7 +282,6 @@ const entries = [
         title: "REST API design",
         hook: "Resources, verbs and status codes that mean what they say.",
         level: "core",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -320,7 +290,6 @@ const entries = [
         title: "Never trust the client",
         hook: "Validating input at the boundary, every time.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -329,7 +298,6 @@ const entries = [
         title: "Stateless servers",
         hook: "Why the server shouldn't remember you, and what that buys.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -338,7 +306,6 @@ const entries = [
         title: "Offset vs cursor pagination",
         hook: "Why page 2 sometimes shows a row you already saw.",
         level: "core",
-        minutes: 10,
         status: "planned",
         starter: true,
       },
@@ -348,7 +315,6 @@ const entries = [
         title: "REST vs GraphQL vs RPC",
         hook: "Three shapes for an API, and when each one fits.",
         level: "core",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -357,7 +323,6 @@ const entries = [
         title: "Versioning and breaking changes",
         hook: "Changing an API without breaking the apps that use it.",
         level: "advanced",
-        minutes: 7,
         status: "planned",
       },
     ],
@@ -373,7 +338,6 @@ const entries = [
         title: "Tables, keys and joins",
         hook: "Modelling data so each fact lives in one place.",
         level: "core",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -382,7 +346,6 @@ const entries = [
         title: "Database indexes",
         hook: "Why one query takes 2 ms and its twin takes 2 seconds.",
         level: "core",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -391,7 +354,6 @@ const entries = [
         title: "N+1 queries",
         hook: "The loop that quietly sends 500 queries.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -400,7 +362,6 @@ const entries = [
         title: "Transactions and isolation",
         hook: "All or nothing, and what other queries see in the meantime.",
         level: "core",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -409,7 +370,6 @@ const entries = [
         title: "SQL vs NoSQL",
         hook: "What you trade away when you leave relational databases.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -418,7 +378,6 @@ const entries = [
         title: "Locking and concurrent writes",
         hook: "Two people buy the last ticket at once.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -427,7 +386,6 @@ const entries = [
         title: "Connection pooling",
         hook: "Why your database falls over at 100 users, not 100,000.",
         level: "advanced",
-        minutes: 5,
         status: "planned",
       },
       {
@@ -436,7 +394,6 @@ const entries = [
         title: "Schema migrations without downtime",
         hook: "Renaming a column while the app is still reading it.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
     ],
@@ -452,7 +409,6 @@ const entries = [
         title: "Dates, times and time zones",
         hook: "Store UTC, show local, and survive daylight saving.",
         level: "foundations",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -461,7 +417,6 @@ const entries = [
         title: "Floating point and money",
         hook: "Why 0.1 + 0.2 isn't 0.3, and how to count cents.",
         level: "foundations",
-        minutes: 5,
         status: "planned",
       },
       {
@@ -470,7 +425,6 @@ const entries = [
         title: "Text encoding and Unicode",
         hook: "What UTF-8 is, and why your emoji turned into ðŸ˜€.",
         level: "foundations",
-        minutes: 7,
         status: "planned",
       },
     ],
@@ -486,7 +440,6 @@ const entries = [
         title: "Storing passwords",
         hook: "Hashing, salting, and why you never decrypt a password.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -495,7 +448,6 @@ const entries = [
         title: "Cookies vs tokens",
         hook: "Where to keep a session, and what can steal it.",
         level: "core",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -504,7 +456,6 @@ const entries = [
         title: "Authentication vs authorization",
         hook: "Who you are vs what you can touch, and the bug where users see each other's data.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -513,7 +464,6 @@ const entries = [
         title: "CORS",
         hook: "Why the browser blocked your request, and why that's good.",
         level: "core",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -522,7 +472,6 @@ const entries = [
         title: "Cross-site scripting (XSS)",
         hook: "When user input becomes code in someone else's browser.",
         level: "core",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -531,7 +480,6 @@ const entries = [
         title: "Cross-site request forgery (CSRF)",
         hook: "A form on another site that submits to yours.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -540,7 +488,6 @@ const entries = [
         title: "SQL injection",
         hook: "The apostrophe that dropped a table.",
         level: "core",
-        minutes: 5,
         status: "planned",
       },
       {
@@ -549,7 +496,6 @@ const entries = [
         title: "Keeping secrets secret",
         hook: "API keys out of git, out of logs and out of the browser bundle.",
         level: "core",
-        minutes: 5,
         status: "planned",
       },
       {
@@ -558,7 +504,6 @@ const entries = [
         title: 'OAuth and "Sign in with Google"',
         hook: "Logging in with an account you don't own.",
         level: "core",
-        minutes: 10,
         status: "planned",
       },
     ],
@@ -574,7 +519,6 @@ const entries = [
         title: "Rendering strategies",
         hook: "Client, server, static, and what hydration costs.",
         level: "advanced",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -583,7 +527,6 @@ const entries = [
         title: "HTTP caching headers",
         hook: "Cache-Control, ETags, and who's allowed to keep a copy.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -592,7 +535,6 @@ const entries = [
         title: "CDNs",
         hook: "Serving files from a building near your users.",
         level: "advanced",
-        minutes: 5,
         status: "planned",
       },
       {
@@ -601,7 +543,6 @@ const entries = [
         title: "Measuring performance",
         hook: "Core Web Vitals, and why your laptop lies to you.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -610,7 +551,6 @@ const entries = [
         title: "Bundle size and code splitting",
         hook: "Shipping only the JavaScript this page needs.",
         level: "advanced",
-        minutes: 7,
         status: "planned",
       },
     ],
@@ -626,7 +566,6 @@ const entries = [
         title: "Timeouts",
         hook: "The request that never came back, and the threads it held hostage.",
         level: "advanced",
-        minutes: 5,
         status: "planned",
       },
       {
@@ -635,7 +574,6 @@ const entries = [
         title: "Retries with backoff and jitter",
         hook: "How to retry without stampeding the server.",
         level: "advanced",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -644,7 +582,6 @@ const entries = [
         title: "Idempotency keys",
         hook: "Charging a card exactly once when the request is sent twice.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -653,7 +590,6 @@ const entries = [
         title: "Rate limiting",
         hook: "Token buckets and sliding windows, visualized.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -662,7 +598,6 @@ const entries = [
         title: "Server-side caching and invalidation",
         hook: "Putting Redis in front of the database, and keeping it honest.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -671,7 +606,6 @@ const entries = [
         title: "Queues and background jobs",
         hook: "Doing the slow work after you've replied.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -680,7 +614,6 @@ const entries = [
         title: "Webhooks and signatures",
         hook: "Receiving events you can actually trust.",
         level: "advanced",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -689,7 +622,6 @@ const entries = [
         title: "Load balancing and horizontal scaling",
         hook: "One server became three. Now what?",
         level: "advanced",
-        minutes: 7,
         status: "planned",
       },
     ],
@@ -705,7 +637,6 @@ const entries = [
         title: "Polling vs SSE vs WebSockets",
         hook: "Four ways to hear about changes, compared.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -714,7 +645,6 @@ const entries = [
         title: "Conflict resolution",
         hook: "Two edits to the same thing: last write wins, and beyond.",
         level: "advanced",
-        minutes: 7,
         status: "planned",
       },
     ],
@@ -730,7 +660,6 @@ const entries = [
         title: "Testing: unit, integration and end-to-end",
         hook: "What each kind catches, and how many of each to write.",
         level: "core",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -739,7 +668,6 @@ const entries = [
         title: "Mocks and flaky tests",
         hook: "Tests that lie, and tests that fail on Tuesdays.",
         level: "core",
-        minutes: 5,
         status: "planned",
       },
     ],
@@ -755,7 +683,6 @@ const entries = [
         title: "A container is just a process",
         hook: "Namespaces and cgroups, and nothing else.",
         level: "core",
-        minutes: 8,
         status: "planned",
         starter: true,
       },
@@ -765,7 +692,6 @@ const entries = [
         title: "Image layers and the build cache",
         hook: "Why changing one line rebuilds everything after it.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -774,7 +700,6 @@ const entries = [
         title: "Container networking and volumes",
         hook: "Where -p 3000:3000 sends traffic, and where your data goes when the container dies.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
     ],
@@ -790,7 +715,6 @@ const entries = [
         title: "CI/CD pipelines",
         hook: "Every push tested, every merge deployed.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -799,7 +723,6 @@ const entries = [
         title: "Zero-downtime deploys and rollbacks",
         hook: "Shipping on a Friday without holding your breath.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -808,7 +731,6 @@ const entries = [
         title: "Feature flags",
         hook: "Merging code today, turning it on next week.",
         level: "advanced",
-        minutes: 5,
         status: "planned",
       },
       {
@@ -817,7 +739,6 @@ const entries = [
         title: "Logs, metrics and traces",
         hook: "Three ways to see inside a running system.",
         level: "advanced",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -826,7 +747,6 @@ const entries = [
         title: "Debugging a production incident",
         hook: "From the first alert to the postmortem.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
     ],
@@ -842,7 +762,6 @@ const entries = [
         title: "Building interactive SVG explainers",
         hook: "The techniques behind every diagram on this site.",
         level: "core",
-        minutes: 10,
         status: "planned",
       },
       {
@@ -851,7 +770,6 @@ const entries = [
         title: "Animating SVG paths",
         hook: "Drawing lines that draw themselves.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -860,7 +778,6 @@ const entries = [
         title: "Scroll-driven diagrams",
         hook: "Diagrams that advance as you read.",
         level: "advanced",
-        minutes: 8,
         status: "planned",
       },
     ],
@@ -876,7 +793,6 @@ const entries = [
         title: "Context engineering",
         hook: "A model only sees its context window. Deciding what goes in it, and what stays out.",
         level: "core",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -885,7 +801,6 @@ const entries = [
         title: "Tool use and MCP",
         hook: "How a model calls a function, and the protocol that lets any app offer tools.",
         level: "core",
-        minutes: 8,
         status: "planned",
       },
       {
@@ -894,7 +809,6 @@ const entries = [
         title: "Memory",
         hook: "Every request starts empty. Keeping facts across sessions anyway.",
         level: "core",
-        minutes: 7,
         status: "planned",
       },
       {
@@ -903,7 +817,6 @@ const entries = [
         title: "Agent-first repositories",
         hook: "Architecture rules, types, lint, tests and prose, ranked by how reliably they catch an agent's mistakes.",
         level: "advanced",
-        minutes: 12,
         status: "planned",
       },
     ],
@@ -963,22 +876,4 @@ export function neighbours(lesson: Pick<Lesson, "slug">) {
   };
 }
 
-export function lessonsByLevel(level: Level) {
-  return lessons.filter((lesson) => lesson.level === level);
-}
-
 export const starterLessons = lessons.filter((lesson) => lesson.starter);
-
-export function totals(list: readonly Lesson[] = lessons) {
-  const minutes = list.reduce((sum, lesson) => sum + lesson.minutes, 0);
-  return { lessons: list.length, minutes };
-}
-
-export function formatMinutes(minutes: number) {
-  if (minutes < 60) {
-    return `${minutes} min`;
-  }
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  return `${h}h ${String(m).padStart(2, "0")}m`;
-}

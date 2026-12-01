@@ -47,7 +47,7 @@ const styles = stylex.create({
 });
 
 type LessonCardProps = {
-  lesson: Pick<Lesson, "number" | "slug" | "title" | "hook" | "level" | "minutes">;
+  lesson: Pick<Lesson, "number" | "slug" | "title" | "hook">;
   thumbnail?: ReactNode;
 };
 
@@ -58,9 +58,7 @@ export function LessonCard({ lesson, thumbnail }: LessonCardProps) {
       <span {...stylex.props(styles.body)}>
         <div {...stylex.props(styles.thumb)}>
           {thumbnail && <div {...stylex.props(styles.diagram)}>{thumbnail}</div>}
-          <span {...stylex.props(type.number, styles.meta)}>
-            {lesson.number} · {lesson.minutes} min
-          </span>
+          <span {...stylex.props(type.number, styles.meta)}>Lesson {lesson.number}</span>
           {read.has(lesson.slug) && (
             <span {...stylex.props(styles.read)}>
               <Badge tone="read">Read</Badge>
@@ -69,7 +67,6 @@ export function LessonCard({ lesson, thumbnail }: LessonCardProps) {
         </div>
         <div {...stylex.props(styles.text)}>
           <div {...stylex.props(styles.heading)}>
-            <Badge level={lesson.level} />
             <span {...stylex.props(type.body, styles.title)}>{lesson.title}</span>
           </div>
           <p {...stylex.props(type.small, styles.hook)}>{lesson.hook}</p>

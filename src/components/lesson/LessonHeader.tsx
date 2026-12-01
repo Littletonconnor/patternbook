@@ -3,7 +3,6 @@ import * as stylex from "@stylexjs/stylex";
 import type { Lesson } from "@/content/types";
 import { colors, measure, space } from "@/tokens/tokens.stylex";
 import { type } from "@/tokens/typography";
-import { Badge } from "@/ui/Badge";
 
 const styles = stylex.create({
   header: {
@@ -26,7 +25,7 @@ const styles = stylex.create({
 
 type LessonHeaderProps = {
   topic: string;
-  lesson: Pick<Lesson, "number" | "title" | "hook" | "level" | "minutes">;
+  lesson: Pick<Lesson, "number" | "title" | "hook">;
   diagrams?: number;
   languages?: readonly string[];
 };
@@ -40,8 +39,6 @@ export function LessonHeader({ topic, lesson, diagrams = 0, languages = [] }: Le
       <h1 {...stylex.props(type.display, styles.title)}>{lesson.title}</h1>
       <p {...stylex.props(type.lede, styles.lede)}>{lesson.hook}</p>
       <div {...stylex.props(type.number, styles.meta)}>
-        <Badge level={lesson.level} />
-        <span>{lesson.minutes} min</span>
         {diagrams > 0 && (
           <span>
             {diagrams} {diagrams === 1 ? "diagram" : "diagrams"}

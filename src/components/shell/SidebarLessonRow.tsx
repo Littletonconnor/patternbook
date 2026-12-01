@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { CircleCheck, FileText } from "lucide-react";
+import { Check } from "lucide-react";
 
 import { lessonHref } from "@/content/types";
 import type { Lesson } from "@/content/types";
@@ -9,6 +9,16 @@ import { Icon } from "@/ui/Icon";
 import { RowLink } from "@/ui/RowLink";
 
 const styles = stylex.create({
+  item: { position: "relative" },
+  tick: {
+    borderRadius: 1,
+    backgroundColor: colors.ink,
+    position: "absolute",
+    bottom: 7,
+    left: -5.5,
+    top: 7,
+    width: 2,
+  },
   truncate: {
     overflow: "hidden",
     flexGrow: 1,
@@ -39,28 +49,38 @@ const styles = stylex.create({
     fontWeight: 500,
   },
   planned: { color: colors.inkMuted },
-  lessonIcon: { color: colors.inkMuted, display: "inline-flex", flexShrink: 0 },
-  lessonIconCurrent: { color: colors.ink },
-  lessonIconRead: { color: colors.sound },
+  marker: {
+    alignItems: "center",
+    color: colors.inkMuted,
+    display: "inline-flex",
+    flexShrink: 0,
+    fontWeight: 400,
+    width: 28,
+  },
+  markerCurrent: { color: colors.ink },
+  markerRead: { color: colors.sound },
 });
 
-type SidebarLessonRowProps = { lesson: Lesson; isCurrent: boolean; isRead: boolean };
+type SidebarLessonRowProps = {
+  lesson: Lesson;
+  marker: string;
+  isCurrent: boolean;
+  isRead: boolean;
+};
 
-export function SidebarLessonRow({ lesson, isCurrent, isRead }: SidebarLessonRowProps) {
+export function SidebarLessonRow({ lesson, marker, isCurrent, isRead }: SidebarLessonRowProps) {
   const contents = (
     <>
       <span
+        aria-hidden={isRead ? undefined : true}
         {...stylex.props(
-          styles.lessonIcon,
-          isCurrent && styles.lessonIconCurrent,
-          isRead && styles.lessonIconRead,
+          type.tag,
+          styles.marker,
+          isCurrent && styles.markerCurrent,
+          isRead && styles.markerRead,
         )}
       >
-        <Icon
-          icon={isRead ? CircleCheck : FileText}
-          size={14}
-          label={isRead ? "Read" : undefined}
-        />
+        {isRead ? <Icon icon={Check} size={12} label="Read" /> : marker}
       </span>
       <span title={lesson.title} {...stylex.props(styles.truncate)}>
         {lesson.title}
@@ -68,19 +88,21 @@ export function SidebarLessonRow({ lesson, isCurrent, isRead }: SidebarLessonRow
     </>
   );
 
-  if (lesson.status === "planned") {
-    return (
-      <span
-        aria-current={isCurrent ? "page" : undefined}
-        {...stylex.props(type.ui, styles.row, styles.planned, isCurrent && styles.current)}
-      >
-        {contents}
-      </span>
-    );
-  }
   return (
-    <RowLink href={lessonHref(lesson)} size="compact" current={isCurrent}>
-      {contents}
-    </RowLink>
+    <div {...stylex.props(styles.item)}>
+      {isCurrent && <span aria-hidden="true" {...stylex.props(styles.tick)} />}
+      {lesson.status === "planned" ? (
+        <span
+          aria-current={isCurrent ? "page" : undefined}
+          {...stylex.props(type.ui, styles.row, styles.planned, isCurrent && styles.current)}
+        >
+          {contents}
+        </span>
+      ) : (
+        <RowLink href={lessonHref(lesson)} size="compact" current={isCurrent}>
+          {contents}
+        </RowLink>
+      )}
+    </div>
   );
 }
