@@ -1,28 +1,27 @@
 "use client";
 
-import * as stylex from "@stylexjs/stylex";
+import { DiagramFrame } from "@/diagrams/DiagramFrame";
+import { Stage } from "@/diagrams/Stage";
+import { useTimeline } from "@/diagrams/useTimeline";
+import type { Steps } from "@/diagrams/useTimeline";
 
-import { colors, radius } from "@/tokens/tokens.stylex";
+type NewDiagramStep = { say: string };
 
-const styles = stylex.create({
-  stage: {
-    borderColor: colors.line,
-    borderRadius: radius.frame,
-    borderStyle: "solid",
-    borderWidth: 1,
-    backgroundColor: colors.sunken,
-    display: "block",
-    width: "100%",
-  },
-});
+const steps: Steps<NewDiagramStep> = [
+  { say: "The starting state, before anything happens." },
+  { say: "One sentence on what changed in this step." },
+];
 
-export function Diagram() {
+export function NewDiagram() {
+  const timeline = useTimeline(steps);
   return (
-    <svg
-      viewBox="0 0 640 360"
-      role="img"
-      aria-label="Diagram title"
-      {...stylex.props(styles.stage)}
-    />
+    <DiagramFrame
+      number="0.0"
+      title="Diagram title"
+      timeline={timeline}
+      caption="One sentence on what to look for."
+    >
+      <Stage height={320} label="Diagram title" cut={timeline.cut} />
+    </DiagramFrame>
   );
 }

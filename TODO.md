@@ -2,26 +2,17 @@
 
 Open work first, roughly in the order to do it. Finished phases are under [Done](#done) at the bottom. Board numbers refer to the design canvas.
 
-## 6. Diagram kit (`src/diagrams`)
+## Polish
 
-The part that matters most. Board 02.
+Loose ends before the first lessons. Diagram items cover diagrams 1.1 to 5.1.
 
-- [ ] Decide the animation approach (CSS, Motion, or hand-rolled)
-- [ ] Diagram frame: title bar, dot-grid stage, actions, readouts, caption
-- [ ] Transport: play, pause, step, reset, speed
-- [ ] Marks: Record, Node, Packet, Window, Cursor, Fault (hatched), Ghost, Queue
-- [ ] Readout and Meter
-- [ ] Motion rules wired to the motion tokens; reduced-motion fallback
-- [ ] Keyboard and screen reader pass for controls
-- [ ] Homepage hero diagram (Diagram 0.1) built with the kit
-
-## Sidebar redesign
-
-Contents design from canvas board 04: numbered topics, a lesson filter, lessons on a guide line, read count and progress bar. Fixed width, no resize or hide.
-
-- [x] Pick a direction on the canvas (board 04 Sidebar)
-- [x] Build it
-- [x] Remove the level filter, level badges and lesson minutes
+- [ ] Narrow stage layouts: on a phone every stage scales to about 45%, so each diagram needs its own taller layout
+- [ ] Keyboard, screen reader, phone and dark mode pass on all five diagrams
+- [ ] Component tests for the diagram transport, scrubber and arrow keys
+- [ ] Homepage hero diagram built with the kit (a cut-down 1.1), replacing the hand-built round-trip slider
+- [ ] Rewrite the lesson hooks in `src/content/catalog.ts` in plain style
+- [ ] Refresh `package-lock.json` with `npm install` so `npm ci` works on Linux
+- [ ] Set `metadataBase` once there is a domain
 
 ## 8. First lesson
 
@@ -156,12 +147,68 @@ Everything a lesson page needs apart from diagrams. Boards 03 and 04.
 - [x] "Was this lesson useful?" feedback row
 - [x] Pager (previous / next)
 
+### 6. Diagram kit (`src/diagrams`)
+
+The part that matters most. Design: canvas row "Diagram system" (D1 Anatomy, D2 Meanings, D3 Worked example) and row "Sketches: lessons 1 to 5" (S1 to S5).
+
+Every diagram sits in the same shell, so readers learn the controls once. The shell can't be restyled. Inside it, each diagram draws its own stage in SVG, using only the colour roles and the seven stage parts. There are no diagram kinds. Every diagram is a list of steps driven by one clock: going forward animates, going back cuts. Animation uses Motion. The kit grows alongside the lesson 1 to 5 diagrams: a part goes into the kit when a real diagram needs it.
+
+#### Shell
+
+- [x] Install `motion`
+- [x] Frame in zone order: header, stage, narration, actions and readouts, transport. The caption sits outside the frame and starts with the diagram number
+- [x] Header: diagram number and title on the left, up to four chip tabs on the right, or a diagram's own control such as the DNS clock
+- [x] Stage: 800 px wide (the lesson column), sunken, 16 px dot grid, 64 px clear of the edge, height in 16 px steps (at least 240), scales down as one picture. A diagram may give a second, taller layout for narrow screens
+- [x] Narration: step count and one sentence per step, also the `aria-live` announcement
+- [x] Actions slot: at most three buttons, one primary
+- [x] Readouts: at most three, mono and tabular. Values change when the step lands and never count up
+- [x] Transport: reset, step back, play and pause, step forward, a scrubber with a tick per step, speed 0.5× 1× 2× 4×. Space plays, arrow keys step
+- [x] Two configurations: stepped (every zone) and static (header, stage, caption, optional actions and readouts)
+- [x] Phone: same order, chip tabs scroll sideways, actions and readouts stack, the transport drops the scrubber
+
+#### Steps and clock
+
+- [x] Step model: a diagram is a list of steps (narration, readouts, stage state). Steps can be built at run time from the diagram's own state, like DNS building a 1-step hit or an 11-step walk from its caches
+- [x] One clock per diagram. Bars, playheads, pointers and readouts are computed from the step's time, never animated on their own
+- [x] Step forward and play animate. Step back, ticks and reset cut. Nothing plays in reverse
+- [x] Ticks can sit at even steps or at real times (lesson 5 moves the playhead in proportion to the gap)
+- [x] Speed scales Travel, Draw, Grow and the play interval. Light, Slide and Stagger keep their timing
+- [x] Switching a chip tab resets the diagram, unless comparing at the same moment is the point (lesson 5 keeps the time)
+- [x] Reduced motion: every movement becomes a cut, and every state can still be reached by stepping
+- [x] Unit tests for the step model and clock
+
+#### Meanings
+
+- [x] Role tokens for the six colour roles, light and dark: Ink, Signal, Focus, Sound, Fault (always hatched and named in words), Ghost (dashed, no fill)
+- [x] Motion vocabulary on the motion tokens: Travel, Draw, Light, Grow, Slide, Stagger, Drain, Cut
+- [x] Optional SVG helpers for the seven stage parts (Actor, Data, Message, Boundary, Pointer, Time, Amount), each added when a lesson diagram first needs it
+- [x] `new:diagram` template produces a kit diagram (shell, steps, empty stage) instead of a bare SVG
+
+#### First diagrams, built with the kit
+
+The sketches for lessons 2 to 5 predate the colour roles, so each one is built to D2, not to the sketch's colours.
+
+- [x] 1.1 From keypress to pixels: first and repeat visit, hops above a waterfall
+- [x] 2.1 Asking around for an address: DNS caches with TTL bars, a simulated clock, steps built from cache state (D3)
+- [x] 3.1 Round trips before the first byte: TLS 1.2 and 1.3, time running down between client and server, a distance control
+- [x] 4.1 The whole conversation in plain text: GET, POST and a 304 revalidation, a focus window sliding over real request and response text
+- [x] 5.1 What blocks the first paint: blocking, defer and async, the parser's position in the source beside time lanes
+- [x] Add each to `src/content/diagrams.ts` and the MDX components map. Lessons 1 to 5 are registered with a "Coming soon" note and their diagram, still `planned` in the catalog
+
 ### 7. Remaining pages
 
 - [x] Diagrams page with kind filter (board 05)
 - [x] About page (board 06)
 - [x] 404 page
 - [x] Metadata, favicon, Open Graph image
+
+### Sidebar redesign
+
+Contents design from canvas board 04: numbered topics, a lesson filter, lessons on a guide line, read count and progress bar. Fixed width, no resize or hide.
+
+- [x] Pick a direction on the canvas (board 04 Sidebar)
+- [x] Build it
+- [x] Remove the level filter, level badges and lesson minutes
 
 ### Agent-driven repo: Architecture
 

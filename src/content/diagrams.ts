@@ -9,6 +9,30 @@ export const diagrams: Diagram[] = [
     lesson: "what-happens-when-you-type-a-url",
   },
   {
+    number: "2.1",
+    sketch: "flow",
+    title: "Asking around for an address",
+    lesson: "dns",
+  },
+  {
+    number: "3.1",
+    sketch: "timeline",
+    title: "Round trips before the first byte",
+    lesson: "tcp-ports-and-tls",
+  },
+  {
+    number: "4.1",
+    sketch: "structure",
+    title: "The whole conversation in plain text",
+    lesson: "http-requests-and-responses",
+  },
+  {
+    number: "5.1",
+    sketch: "timeline",
+    title: "What blocks the first paint",
+    lesson: "how-the-browser-renders-a-page",
+  },
+  {
     number: "8.1",
     sketch: "structure",
     title: "One process becomes two",

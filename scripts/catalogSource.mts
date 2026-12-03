@@ -9,10 +9,10 @@ export function lessonNumber(slug: string) {
   return match?.[1];
 }
 
-export function diagramKinds() {
-  const source = readFileSync(diagramIndex, "utf8");
-  const block = /diagramKinds[^{]*\{([^}]*)\}/.exec(source)?.[1] ?? "";
-  return [...block.matchAll(/^\s*(\w+):/gm)].map((match) => match[1] ?? "");
+export function diagramSketches() {
+  const source = readFileSync("src/content/types.ts", "utf8");
+  const union = /type DiagramSketchName = ([^;]*);/.exec(source)?.[1] ?? "";
+  return [...union.matchAll(/"(\w+)"/g)].map((match) => match[1] ?? "");
 }
 
 export function diagramCount(slug: string) {

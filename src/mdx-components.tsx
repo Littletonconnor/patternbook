@@ -10,6 +10,11 @@ import { Block, Breakout, Code, H2, H3, Item, List, P, Strong } from "@/componen
 import { Table } from "@/components/lesson/Table";
 import { Term } from "@/components/lesson/Term";
 import { lessonSlugFromPath } from "@/content/catalog";
+import { DnsLookup } from "@/content/lessons/dns/DnsLookup";
+import { FirstPaint } from "@/content/lessons/how-the-browser-renders-a-page/FirstPaint";
+import { PlainText } from "@/content/lessons/http-requests-and-responses/PlainText";
+import { RoundTrips } from "@/content/lessons/tcp-ports-and-tls/RoundTrips";
+import { KeypressToPixels } from "@/content/lessons/what-happens-when-you-type-a-url/KeypressToPixels";
 import { lessonHref } from "@/content/types";
 import { headingId } from "@/lib/headingId";
 import { isArray } from "@/lib/isArray";
@@ -66,6 +71,16 @@ function MdxLink({ href = "", children }: ComponentProps<"a">) {
   return <Link href={lessonHref({ slug })}>{children}</Link>;
 }
 
+function diagram(Diagram: () => ReactNode) {
+  return function InLesson() {
+    return (
+      <Breakout>
+        <Diagram />
+      </Breakout>
+    );
+  };
+}
+
 function Fence({ children }: { children?: ReactNode }) {
   if (!isValidElement<{ className?: string; children?: ReactNode }>(children)) {
     throw new Error("MDX: a code fence must contain only code.");
@@ -120,6 +135,11 @@ const components = {
   ),
   Term,
   Breakout,
+  KeypressToPixels: diagram(KeypressToPixels),
+  DnsLookup: diagram(DnsLookup),
+  RoundTrips: diagram(RoundTrips),
+  PlainText: diagram(PlainText),
+  FirstPaint: diagram(FirstPaint),
 } satisfies MDXComponents;
 
 export function useMDXComponents(): MDXComponents {
