@@ -15,36 +15,29 @@ import type { Point } from "@/diagrams/Wire";
 import { Wire } from "@/diagrams/Wire";
 import { type } from "@/tokens/typography";
 
+import { compact, COMPACT_WIDTH, ends, narrow, wide } from "./visitLayout";
+import type { Layout } from "./visitLayout";
 import { scenarios } from "./visitSteps";
 import type { Place, Visit, VisitStep } from "./visitSteps";
 import { Waterfall } from "./Waterfall";
 
 const styles = stylex.create({ cell: { strokeWidth: 1 }, edge: { strokeWidth: 1.5 } });
 
-const ends: Record<Place, Point> = { browser: [224, 116], resolver: [576, 56], server: [576, 168] };
-
 const url = [
-  { label: "https://", x: 56, width: 66 },
-  { label: "example.com", x: 124, width: 90 },
-  { label: "/", x: 216, width: 14 },
+  { label: "https://", x: 8, width: 66 },
+  { label: "example.com", x: 76, width: 90 },
+  { label: "/", x: 168, width: 14 },
 ];
 
-function UrlBar({ parsed }: { parsed: boolean }) {
+function UrlBar({ at, parsed }: { at: Point; parsed: boolean }) {
   return (
-    <g>
-      <rect
-        x={48}
-        y={24}
-        width={190}
-        height={32}
-        rx={8}
-        {...stylex.props(styles.cell, shape.ink)}
-      />
+    <g transform={`translate(${at[0]} ${at[1]})`}>
+      <rect width={190} height={32} rx={8} {...stylex.props(styles.cell, shape.ink)} />
       {url.map((part) => (
         <g key={part.label}>
           <rect
             x={part.x}
-            y={30}
+            y={6}
             width={part.width}
             height={20}
             rx={4}
@@ -52,7 +45,7 @@ function UrlBar({ parsed }: { parsed: boolean }) {
           />
           <text
             x={part.x + part.width / 2}
-            y={45}
+            y={21}
             textAnchor="middle"
             {...stylex.props(type.codeSmall, text[parsed ? "focus" : "ink"])}
           >
@@ -65,28 +58,28 @@ function UrlBar({ parsed }: { parsed: boolean }) {
 }
 
 const paint = [
-  { y: 182, width: 96, role: "ink" },
-  { y: 196, width: 152, role: "ghost" },
-  { y: 208, width: 120, role: "ghost" },
+  { y: 14, width: 0.55, role: "ink" },
+  { y: 28, width: 0.85, role: "ghost" },
+  { y: 40, width: 0.7, role: "ghost" },
 ] as const;
 
-function Page({ painted, cut }: { painted: boolean; cut: boolean }) {
+type PageProps = { box: Layout["page"]; painted: boolean; cut: boolean };
+
+function Page({ box, painted, cut }: PageProps) {
   return (
-    <g>
+    <g transform={`translate(${box.x} ${box.y})`}>
       <rect
-        x={48}
-        y={168}
-        width={176}
-        height={56}
+        width={box.width}
+        height={box.height}
         rx={8}
         {...stylex.props(styles.edge, light.on, shape[painted ? "ink" : "ghost"])}
       />
       {paint.map((bar, index) => (
         <motion.rect
           key={bar.y}
-          x={60}
+          x={12}
           y={bar.y}
-          width={bar.width}
+          width={Math.round((box.width - 24) * bar.width)}
           height={bar.role === "ink" ? 8 : 6}
           rx={2}
           initial={false}
@@ -95,7 +88,7 @@ function Page({ painted, cut }: { painted: boolean; cut: boolean }) {
           {...stylex.props(solid[bar.role])}
         />
       ))}
-      <text x={240} y={200} {...stylex.props(type.tag, text.muted)}>
+      <text x={box.note[0]} y={box.note[1]} {...stylex.props(type.tag, text.muted)}>
         {painted ? "painted" : "blank screen"}
       </text>
     </g>
@@ -107,57 +100,84 @@ function roleOf(step: VisitStep, landed: number, place: Place): Role {
   return target === place ? "focus" : "ink";
 }
 
-type StageProps = { timeline: Timeline<VisitStep>; visit: Visit };
+type SceneProps = { timeline: Timeline<VisitStep>; visit: Visit; layout: Layout };
 
-export function VisitStage({ timeline, visit }: StageProps) {
+function Scene({ timeline, visit, layout }: SceneProps) {
   const time = useClockTime(timeline);
   const settled = timeline.landedStep;
   const hop = timeline.step.hop;
   const from = timeline.steps[timeline.index - 1]?.at ?? 0;
   const repeat = visit === "repeat";
+  const at = ends(layout);
   return (
-    <Stage
-      height={448}
-      label="The browser, a DNS resolver and the server, above a waterfall of DNS, TCP, TLS, request, download and render."
-      cut={timeline.cut}
-    >
-      <Wire from={ends.browser} to={ends.resolver} role={repeat ? "ghost" : "ink"} />
-      <Wire from={ends.browser} to={ends.server} />
-      <UrlBar parsed={timeline.landed > 0} />
+    <>
+      <Wire from={at.browser} to={at.resolver} role={repeat ? "ghost" : "ink"} />
+      <Wire from={at.browser} to={at.server} />
+      <UrlBar at={layout.url} parsed={timeline.landed > 0} />
       <Actor
-        x={48}
-        y={80}
-        width={176}
-        height={72}
+        {...layout.browser}
         name="Browser"
         detail="your laptop"
         role={roleOf(settled, timeline.landed, "browser")}
       />
       <Actor
-        x={576}
-        y={24}
-        width={176}
-        height={64}
+        {...layout.resolver}
         name="DNS resolver"
-        detail={repeat ? "skipped: answer cached" : "asks on your behalf"}
+        detail={repeat ? "skipped: cached" : "asks on your behalf"}
         role={repeat ? "ghost" : roleOf(settled, timeline.landed, "resolver")}
       />
       <Actor
-        x={576}
-        y={136}
-        width={176}
-        height={64}
+        {...layout.server}
         name="Server"
         detail="example.com:443"
         role={roleOf(settled, timeline.landed, "server")}
       />
-      <Page painted={settled.painted === true} cut={timeline.cut} />
-      <Waterfall rows={scenarios[visit].rows} time={time} from={from} to={timeline.step.at} />
+      <Page box={layout.page} painted={settled.painted === true} cut={timeline.cut} />
+      {layout.waterfall && (
+        <Waterfall
+          rows={scenarios[visit].rows}
+          time={time}
+          from={from}
+          to={timeline.step.at}
+          placement={layout.waterfall}
+        />
+      )}
       <Message
         timeline={timeline}
-        hop={hop && [ends[hop[0]], ends[hop[1]]]}
+        hop={hop && [at[hop[0]], at[hop[1]]]}
         label={timeline.step.label ?? ""}
       />
+    </>
+  );
+}
+
+type StageProps = { timeline: Timeline<VisitStep>; visit: Visit };
+
+export function VisitStage({ timeline, visit }: StageProps) {
+  return (
+    <Stage
+      height={wide.height}
+      label="The browser, a DNS resolver and the server, above a waterfall of DNS, TCP, TLS, request, download and render."
+      cut={timeline.cut}
+      narrow={{
+        height: narrow.height,
+        children: <Scene timeline={timeline} visit={visit} layout={narrow} />,
+      }}
+    >
+      <Scene timeline={timeline} visit={visit} layout={wide} />
+    </Stage>
+  );
+}
+
+export function CompactVisitStage({ timeline }: { timeline: Timeline<VisitStep> }) {
+  return (
+    <Stage
+      height={compact.height}
+      width={COMPACT_WIDTH}
+      label="The browser asks a DNS resolver for the address, then opens a connection to the server and paints the page."
+      cut={timeline.cut}
+    >
+      <Scene timeline={timeline} visit="first" layout={compact} />
     </Stage>
   );
 }

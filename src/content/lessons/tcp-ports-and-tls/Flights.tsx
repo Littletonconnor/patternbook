@@ -9,18 +9,44 @@ import type { Point } from "@/diagrams/Wire";
 
 import type { Flight } from "./handshakes";
 
-export const CLIENT_X = 200;
-export const SERVER_X = 600;
 export const FIRST_Y = 104;
 export const FLIGHT = 40;
+
+export type Lanes = {
+  client: number;
+  server: number;
+  actor: number;
+  axis: number;
+  bracket: number;
+  short: boolean;
+};
+
+export const wideLanes: Lanes = {
+  client: 200,
+  server: 600,
+  actor: 176,
+  axis: 184,
+  bracket: 624,
+  short: false,
+};
+
+export const narrowLanes: Lanes = {
+  client: 64,
+  server: 312,
+  actor: 104,
+  axis: 56,
+  bracket: 320,
+  short: true,
+};
 
 export function flightY(index: number) {
   return FIRST_Y + index * FLIGHT;
 }
 
-export function flightEnds(flight: Flight, index: number): readonly [Point, Point] {
+export function flightEnds(flight: Flight, index: number, lanes: Lanes): readonly [Point, Point] {
   const top = flightY(index);
-  const [from, to] = flight.toServer ? [CLIENT_X, SERVER_X] : [SERVER_X, CLIENT_X];
+  const { client, server } = lanes;
+  const [from, to] = flight.toServer ? [client, server] : [server, client];
   return [
     [from, top],
     [to, top + FLIGHT],
@@ -30,6 +56,7 @@ export function flightEnds(flight: Flight, index: number): readonly [Point, Poin
 const chipRole = { past: "ink", now: "signal", future: "ghost" } as const;
 
 type FlightsProps = {
+  lanes: Lanes;
   flights: readonly Flight[];
   current: number;
   landed: boolean;
@@ -43,15 +70,15 @@ function tenseOf(index: number, current: number): Tense {
   return index === current ? "now" : "future";
 }
 
-export function Flights({ flights, current, landed, drawn }: FlightsProps) {
+export function Flights({ lanes, flights, current, landed, drawn }: FlightsProps) {
   return flights.map((flight, index) => {
-    const [from, to] = flightEnds(flight, index);
+    const [from, to] = flightEnds(flight, index, lanes);
     const tense = tenseOf(index, current);
     return (
       <g key={flight.label + String(index)}>
         <Arrow from={from} to={to} tense={tense} drawn={drawn} landed={landed} />
         <Chip
-          x={(CLIENT_X + SERVER_X) / 2}
+          x={(lanes.client + lanes.server) / 2}
           y={flightY(index) + 10}
           label={flight.label}
           role={chipRole[tense]}

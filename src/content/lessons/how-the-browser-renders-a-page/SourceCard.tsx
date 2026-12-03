@@ -37,7 +37,10 @@ const source = [
   "</body>",
 ];
 
+export type SourcePlace = { x: number; y: number; width: number };
+
 type SourceProps = {
+  place: SourcePlace;
   time: MotionValue<number>;
   segments: readonly Segment[];
   attribute: string;
@@ -45,26 +48,27 @@ type SourceProps = {
   cursor: Role;
 };
 
-export function SourceCard({ time, segments, attribute, parsedTo, cursor }: SourceProps) {
+export function SourceCard({ place, time, segments, attribute, parsedTo, cursor }: SourceProps) {
   const y = useDerived(time, (t) => TOP + Math.round(parserLine(segments, t)) * LINE);
+  const { width } = place;
   return (
-    <g>
+    <g transform={`translate(${place.x - 32} ${place.y - 24})`}>
       <rect
         x={32}
         y={24}
-        width={312}
+        width={width}
         height={320}
         rx={8}
         {...stylex.props(styles.card, shape.ink)}
       />
-      <line x1={32} x2={344} y1={52} y2={52} {...stylex.props(styles.rule)} />
+      <line x1={32} x2={32 + width} y1={52} y2={52} {...stylex.props(styles.rule)} />
       <text x={44} y={42} {...stylex.props(type.labelSmall, text.muted)}>
         index.html
       </text>
       <motion.rect
         x={34}
         y={y}
-        width={308}
+        width={width - 4}
         height={LINE}
         {...stylex.props(styles.cursor, shape[cursor], light.on)}
       />

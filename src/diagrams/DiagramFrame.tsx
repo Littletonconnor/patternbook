@@ -36,21 +36,30 @@ const styles = stylex.create({
     outlineWidth: 2,
   },
   header: {
-    gap: space.s3,
+    gap: `${space.s2} ${space.s3}`,
+    paddingBlock: space.s1,
     paddingInline: space.s4,
     alignItems: "center",
     boxSizing: "border-box",
     display: "flex",
+    flexWrap: "wrap",
     justifyContent: "space-between",
     borderBottomColor: colors.line,
     borderBottomStyle: "solid",
     borderBottomWidth: 1,
     minHeight: 46,
   },
-  heading: { gap: space.s3, alignItems: "baseline", display: "flex", minWidth: 0 },
+  heading: {
+    gap: space.s3,
+    paddingBlock: space.s2,
+    alignItems: "baseline",
+    display: "flex",
+    flexShrink: 0,
+    maxWidth: "100%",
+  },
   number: { color: colors.inkMuted, flexShrink: 0 },
   title: { color: colors.ink },
-  extra: { display: "flex", flexShrink: 1, minWidth: 0 },
+  extra: { display: "flex", whiteSpace: "nowrap", maxWidth: "100%", minWidth: 0 },
   caption: { margin: 0, color: colors.inkSoft, textWrap: "pretty" },
   captionNumber: { color: colors.ink, fontWeight: 500, marginInlineEnd: space.s2 },
 });
@@ -84,6 +93,8 @@ export function DiagramFrame<S extends Step>({
       <div
         role="group"
         aria-label={`Diagram ${number}: ${title}`}
+        aria-keyshortcuts={timeline && "Space ArrowLeft ArrowRight"}
+        tabIndex={timeline && 0}
         ref={frame}
         {...stylex.props(styles.frame)}
       >

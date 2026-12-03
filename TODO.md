@@ -2,18 +2,6 @@
 
 Open work first, roughly in the order to do it. Finished phases are under [Done](#done) at the bottom. Board numbers refer to the design canvas.
 
-## Polish
-
-Loose ends before the first lessons. Diagram items cover diagrams 1.1 to 5.1.
-
-- [ ] Narrow stage layouts: on a phone every stage scales to about 45%, so each diagram needs its own taller layout
-- [ ] Keyboard, screen reader, phone and dark mode pass on all five diagrams
-- [ ] Component tests for the diagram transport, scrubber and arrow keys
-- [ ] Homepage hero diagram built with the kit (a cut-down 1.1), replacing the hand-built round-trip slider
-- [ ] Rewrite the lesson hooks in `src/content/catalog.ts` in plain style
-- [ ] Refresh `package-lock.json` with `npm install` so `npm ci` works on Linux
-- [ ] Set `metadataBase` once there is a domain
-
 ## 8. First lesson
 
 Proves the whole system end to end.
@@ -67,6 +55,7 @@ Design: [RFC 0007: Prose](rfc/0007-prose.md).
 - [ ] Deploy to Vercel
 - [ ] Search
 - [ ] Domain
+- [ ] Set `metadataBase` once there is a domain
 
 ## Done
 
@@ -194,6 +183,19 @@ The sketches for lessons 2 to 5 predate the colour roles, so each one is built t
 - [x] 4.1 The whole conversation in plain text: GET, POST and a 304 revalidation, a focus window sliding over real request and response text
 - [x] 5.1 What blocks the first paint: blocking, defer and async, the parser's position in the source beside time lanes
 - [x] Add each to `src/content/diagrams.ts` and the MDX components map. Lessons 1 to 5 are registered with a "Coming soon" note and their diagram, still `planned` in the catalog
+
+### Polish
+
+Diagram items cover diagrams 1.1 to 5.1.
+
+- [x] Narrow stage layouts: each diagram has its own 400-wide layout below 640 px instead of scaling to about 45%
+- [x] Keyboard, screen reader, phone and dark mode pass on all five diagrams
+- [x] Component tests for the diagram transport, scrubber and arrow keys
+- [x] Homepage hero diagram built with the kit (a cut-down 1.1), replacing the hand-built round-trip slider
+- [x] Rewrite the lesson hooks in `src/content/catalog.ts` in plain style
+- [x] Refresh `package-lock.json` with `npm install` so `npm ci` works on Linux
+- [x] Space plays and pauses when the diagram frame has focus; the frame takes focus
+- [x] Diagram header wraps the chip tabs onto a second row instead of clipping them
 
 ### 7. Remaining pages
 

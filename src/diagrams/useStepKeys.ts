@@ -2,9 +2,17 @@
 
 import { useEffect, useRef } from "react";
 
-const ownKeys = "input, [role=slider], [aria-pressed]";
+const ownKeys = "input, [role=slider], [role=tab], [role=radio], [aria-pressed]";
 
-type StepKeys = { forward: () => void; back: () => void };
+type StepKeys = { forward: () => void; back: () => void; toggle: () => void };
+
+function keyAction(event: KeyboardEvent, frame: Element, keys: StepKeys | undefined) {
+  if (event.key === " ") {
+    return event.target === frame ? keys?.toggle : undefined;
+  }
+  const inside = event.target instanceof Element && event.target.closest(ownKeys);
+  return inside ? undefined : { ArrowRight: keys?.forward, ArrowLeft: keys?.back }[event.key];
+}
 
 export function useStepKeys<E extends HTMLElement>(keys: StepKeys | undefined) {
   const frame = useRef<E>(null);
@@ -14,18 +22,18 @@ export function useStepKeys<E extends HTMLElement>(keys: StepKeys | undefined) {
   });
   useEffect(() => {
     const element = frame.current;
+    if (!element) {
+      return undefined;
+    }
     const onKeyDown = (event: KeyboardEvent) => {
-      const current = latest.current;
-      const inside = event.target instanceof Element && event.target.closest(ownKeys);
-      const run = { ArrowRight: current?.forward, ArrowLeft: current?.back }[event.key];
-      if (inside || !run) {
-        return;
+      const run = keyAction(event, element, latest.current);
+      if (run) {
+        event.preventDefault();
+        run();
       }
-      event.preventDefault();
-      run();
     };
-    element?.addEventListener("keydown", onKeyDown);
-    return () => element?.removeEventListener("keydown", onKeyDown);
+    element.addEventListener("keydown", onKeyDown);
+    return () => element.removeEventListener("keydown", onKeyDown);
   }, []);
   return frame;
 }

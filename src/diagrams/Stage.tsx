@@ -9,6 +9,7 @@ import { colors } from "@/tokens/tokens.stylex";
 export const STAGE_WIDTH = 800;
 export const GRID = 16;
 export const INSET = 64;
+export const NARROW_WIDTH = 400;
 
 const HatchId = createContext("hatch");
 
@@ -77,7 +78,7 @@ export function Stage({
       </div>
       {narrow && (
         <div {...stylex.props(styles.narrow)}>
-          <Canvas height={narrow.height} width={narrow.width ?? 480} label={label}>
+          <Canvas height={narrow.height} width={narrow.width ?? NARROW_WIDTH} label={label}>
             {narrow.children}
           </Canvas>
         </div>

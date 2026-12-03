@@ -24,31 +24,44 @@ const styles = stylex.create({
   title: { color: colors.focusInk, display: "block", marginBottom: space.s1 },
 });
 
-const cardX = { request: 32, response: 408 } as const;
-const wire: readonly [Point, Point] = [
-  [112, 29],
-  [688, 29],
-];
+type Side = "request" | "response";
 
-function windowBox(step: ExchangeStep, lines: readonly Line[]) {
+type Layout = {
+  height: number;
+  cards: Record<Side, Point>;
+  wire: readonly [Point, Point];
+  note: { y: number; x: Record<Side | "middle", number> };
+};
+
+const wide: Layout = {
+  height: 480,
+  cards: { request: [32, 88], response: [408, 88] },
+  wire: [
+    [112, 53],
+    [688, 53],
+  ],
+  note: { y: 344, x: { request: 32, response: 408, middle: 220 } },
+};
+
+const narrow: Layout = {
+  height: 720,
+  cards: { request: [20, 88], response: [20, 344] },
+  wire: [
+    [100, 53],
+    [300, 53],
+  ],
+  note: { y: 600, x: { request: 20, response: 20, middle: 20 } },
+};
+
+function windowBox(step: ExchangeStep, lines: readonly Line[], layout: Layout) {
   const rows = lines.flatMap((line, index) => (line.part === step.part ? [index] : []));
   const first = rows[0] ?? 0;
   const count = rows.length || 1;
-  return {
-    x: cardX[step.side ?? "request"] + 8,
-    y: LINES_TOP + first * LINE - 2,
-    height: count * LINE + 4,
-  };
+  const [x, y] = layout.cards[step.side ?? "request"];
+  return { x: x + 8, y: y + LINES_TOP + first * LINE - 2, height: count * LINE + 4 };
 }
 
-function noteX(step: ExchangeStep) {
-  if (step.side) {
-    return cardX[step.side];
-  }
-  return (cardX.request + cardX.response) / 2;
-}
-
-function hopOf(step: ExchangeStep): readonly [Point, Point] | undefined {
+function hopOf(step: ExchangeStep, wire: Layout["wire"]): readonly [Point, Point] | undefined {
   if (step.sent === "request") {
     return wire;
   }
@@ -57,16 +70,22 @@ function hopOf(step: ExchangeStep): readonly [Point, Point] | undefined {
 
 type StageProps = { timeline: Timeline<ExchangeStep>; example: Example };
 
-type WindowProps = { step: ExchangeStep; lines: readonly Line[]; shown: boolean; cut: boolean };
+type WindowProps = {
+  step: ExchangeStep;
+  lines: readonly Line[];
+  shown: boolean;
+  cut: boolean;
+  layout: Layout;
+};
 
-function FocusWindow({ step, lines, shown, cut }: WindowProps) {
+function FocusWindow({ step, lines, shown, cut, layout }: WindowProps) {
   const visible = step.side !== undefined && shown;
   return (
     <motion.rect
       width={CARD_WIDTH - 16}
       rx={6}
       initial={false}
-      animate={{ ...windowBox(step, lines), opacity: visible ? 1 : 0 }}
+      animate={{ ...windowBox(step, lines, layout), opacity: visible ? 1 : 0 }}
       transition={slide(cut)}
       fillOpacity={0.35}
       {...stylex.props(styles.window, shape.focus)}
@@ -74,16 +93,21 @@ function FocusWindow({ step, lines, shown, cut }: WindowProps) {
   );
 }
 
-type NoteProps = { step: ExchangeStep; note: readonly [string, string] | undefined; cut: boolean };
+type NoteProps = {
+  step: ExchangeStep;
+  note: readonly [string, string] | undefined;
+  cut: boolean;
+  at: Layout["note"];
+};
 
-function Note({ step, note, cut }: NoteProps) {
+function Note({ step, note, cut, at }: NoteProps) {
   return (
     <motion.foreignObject
-      y={320}
+      y={at.y}
       width={CARD_WIDTH}
       height={112}
       initial={false}
-      animate={{ x: noteX(step), opacity: note ? 1 : 0 }}
+      animate={{ x: at.x[step.side ?? "middle"], opacity: note ? 1 : 0 }}
       transition={slide(cut)}
     >
       <p {...stylex.props(type.small, styles.note)}>
@@ -94,27 +118,27 @@ function Note({ step, note, cut }: NoteProps) {
   );
 }
 
-function focusOn(step: ExchangeStep, side: "request" | "response") {
+function focusOn(step: ExchangeStep, side: Side) {
   return step.side === side ? step.part : undefined;
 }
 
-export function HttpStage({ timeline, example }: StageProps) {
+type SceneProps = StageProps & { layout: Layout };
+
+function Scene({ timeline, example, layout }: SceneProps) {
   const exchange = exchanges[example];
   const { step, cut } = timeline;
   const answered = timeline.landed >= 5;
   const lines = step.side === "response" ? exchange.response : exchange.request;
   const received = answered ? `${responseBytes(example)} bytes` : "waiting";
+  const { cards, wire } = layout;
   return (
-    <Stage
-      height={448}
-      label="An HTTP request and response as the plain text that crosses the network, read one part at a time."
-      cut={cut}
-    >
+    <>
       <Wire from={wire[0]} to={wire[1]} />
-      <Actor x={32} y={14} width={80} height={30} name="Browser" />
-      <Actor x={688} y={14} width={80} height={30} name="Server" />
+      <Actor x={wire[0][0] - 80} y={wire[0][1] - 15} width={80} height={30} name="Browser" />
+      <Actor x={wire[1][0]} y={wire[1][1] - 15} width={80} height={30} name="Server" />
       <TextCard
-        x={cardX.request}
+        x={cards.request[0]}
+        y={cards.request[1]}
         title={`Request · ${byteCount(exchange.request)} bytes`}
         lines={exchange.request}
         shown={timeline.index >= 1}
@@ -123,7 +147,8 @@ export function HttpStage({ timeline, example }: StageProps) {
         cut={cut}
       />
       <TextCard
-        x={cardX.response}
+        x={cards.response[0]}
+        y={cards.response[1]}
         title={`Response · ${received}`}
         lines={exchange.response}
         shown={answered}
@@ -136,9 +161,26 @@ export function HttpStage({ timeline, example }: StageProps) {
         lines={lines}
         shown={step.side === "request" || answered}
         cut={cut}
+        layout={layout}
       />
-      <Note step={step} note={exchange.notes[timeline.index - 1]} cut={cut} />
-      <Message timeline={timeline} hop={hopOf(step)} label={step.sent ?? ""} />
+      <Note step={step} note={exchange.notes[timeline.index - 1]} cut={cut} at={layout.note} />
+      <Message timeline={timeline} hop={hopOf(step, wire)} label={step.sent ?? ""} />
+    </>
+  );
+}
+
+export function HttpStage({ timeline, example }: StageProps) {
+  return (
+    <Stage
+      height={wide.height}
+      label="An HTTP request and response as the plain text that crosses the network, read one part at a time."
+      cut={timeline.cut}
+      narrow={{
+        height: narrow.height,
+        children: <Scene timeline={timeline} example={example} layout={narrow} />,
+      }}
+    >
+      <Scene timeline={timeline} example={example} layout={wide} />
     </Stage>
   );
 }

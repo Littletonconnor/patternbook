@@ -14,10 +14,9 @@ import { type } from "@/tokens/typography";
 
 import type { Kind, Segment } from "./loads";
 
-export const scale: Scale = { x: 440, perUnit: 1.1 };
+export type LanePlace = { labelX: number; top: number; scale: Scale };
 
 const lanes = ["Parser", "app.css", "app.js", "Run app.js"];
-const laneY = (lane: number) => 40 + lane * 40;
 
 const styles = stylex.create({ paint: { strokeWidth: 1.5 } });
 
@@ -35,6 +34,7 @@ function roleOf(segment: Segment, from: number, to: number): Role {
 }
 
 type LanesProps = {
+  place: LanePlace;
   time: MotionValue<number>;
   segments: readonly Segment[];
   from: number;
@@ -44,20 +44,22 @@ type LanesProps = {
   cut: boolean;
 };
 
-export function Lanes({ time, segments, from, to, firstPaint, painted, cut }: LanesProps) {
+export function Lanes({ place, time, segments, from, to, firstPaint, painted, cut }: LanesProps) {
+  const { labelX, top, scale } = place;
+  const laneY = (lane: number) => top + 40 + lane * 40;
   const paintX = scale.x + firstPaint * scale.perUnit;
   return (
     <g>
       {lanes.map((name, index) => (
-        <text key={name} x={360} y={laneY(index) + 20} {...stylex.props(type.ui, text.soft)}>
+        <text key={name} x={labelX} y={laneY(index) + 20} {...stylex.props(type.ui, text.soft)}>
           {name}
         </text>
       ))}
       <TimeAxis
         time={time}
         scale={scale}
-        top={32}
-        bottom={196}
+        top={top + 32}
+        bottom={top + 196}
         ticks={[0, 100, 200, 300]}
         unit="ms"
       />
@@ -87,11 +89,11 @@ export function Lanes({ time, segments, from, to, firstPaint, painted, cut }: La
         <line
           x1={paintX}
           x2={paintX}
-          y1={28}
-          y2={200}
+          y1={top + 28}
+          y2={top + 200}
           {...stylex.props(styles.paint, line.sound)}
         />
-        <text x={paintX + 6} y={24} {...stylex.props(type.tag, text.sound)}>
+        <text x={paintX + 6} y={top + 24} {...stylex.props(type.tag, text.sound)}>
           {`first paint ${firstPaint} ms`}
         </text>
       </motion.g>

@@ -104,7 +104,7 @@ function controls({ steps, pace, clock, reduced, position, setClock }: Engine) {
       onComplete: () => setClock((now) => ({ ...now, landed: target })),
     });
   };
-  const atEnd = Math.min(clock.index, clock.landed) >= count - 1;
+  const atEnd = clock.index >= count - 1;
   const pause = () => setClock((now) => ({ ...now, playing: false }));
   const play = () => (atEnd ? cutTo(0, true) : setClock((now) => ({ ...now, playing: true })));
   return { index, cutTo, advance, pause, play };

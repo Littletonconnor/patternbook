@@ -11,7 +11,7 @@ import { type } from "@/tokens/typography";
 import type { Line } from "./exchanges";
 
 export const CARD_WIDTH = 360;
-export const LINES_TOP = 104;
+export const LINES_TOP = 40;
 export const LINE = 22;
 
 const styles = stylex.create({
@@ -23,6 +23,7 @@ const styles = stylex.create({
 
 type TextCardProps = {
   x: number;
+  y: number;
   title: string;
   lines: readonly Line[];
   shown: boolean;
@@ -45,9 +46,9 @@ function nameTone(line: Line, tone: "sound" | "focus") {
   return line.name === "" && !line.value ? "muted" : "ink";
 }
 
-export function TextCard({ x, title, lines, shown, focus, tone, cut }: TextCardProps) {
+export function TextCard({ x, y, title, lines, shown, focus, tone, cut }: TextCardProps) {
   return (
-    <g transform={`translate(${x} 64)`}>
+    <g transform={`translate(${x} ${y})`}>
       <rect
         width={CARD_WIDTH}
         height={240}
@@ -62,7 +63,7 @@ export function TextCard({ x, title, lines, shown, focus, tone, cut }: TextCardP
         <motion.text
           key={`${index}-${line.name}`}
           x={16}
-          y={LINES_TOP - 64 + index * LINE + 15}
+          y={LINES_TOP + index * LINE + 15}
           initial={false}
           animate={{ opacity: opacity(shown, line, focus) }}
           transition={stagger(cut || !shown, index)}
