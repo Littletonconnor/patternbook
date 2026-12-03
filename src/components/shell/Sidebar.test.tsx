@@ -21,7 +21,7 @@ test("opens the current lesson's topic and leaves the others closed", async () =
 
   await expect.element(sidebar.getByText("TCP, ports and TLS")).toBeVisible();
   await expect.element(sidebar.getByText("Git is a graph of snapshots")).not.toBeInTheDocument();
-  await expect.element(sidebar.getByText("0 of 87 read")).toBeVisible();
+  await expect.element(sidebar.getByText("0 of 88 read")).toBeVisible();
 });
 
 test("links published lessons, shows planned ones as text, and marks the current one", async () => {
@@ -79,7 +79,7 @@ test("counts lessons marked as read, in total and in their topic", async () => {
 
   await page.getByRole("button", { name: "Mark as read" }).click();
 
-  await expect.element(sidebar.getByText("1 of 87 read")).toBeVisible();
+  await expect.element(sidebar.getByText("1 of 88 read")).toBeVisible();
   await expect
     .element(sidebar.getByRole("button", { name: /How the web works/ }))
     .toHaveTextContent("01How the web works1/6");

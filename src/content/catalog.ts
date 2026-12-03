@@ -427,6 +427,14 @@ const entries = [
         level: "foundations",
         status: "planned",
       },
+      {
+        number: 47,
+        slug: "how-qr-codes-work",
+        title: "How QR codes work",
+        hook: "How a string becomes a grid of black and white squares, and how Reed-Solomon error correction lets a scanner read it with part of the code missing.",
+        level: "core",
+        status: "planned",
+      },
     ],
   },
   {
@@ -435,7 +443,7 @@ const entries = [
     description: "Who someone is, what they can do, and keeping attackers out.",
     lessons: [
       {
-        number: 47,
+        number: 48,
         slug: "storing-passwords",
         title: "Storing passwords",
         hook: "Hashing and salting passwords so a leaked database doesn't leak them.",
@@ -443,7 +451,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 48,
+        number: 49,
         slug: "cookies-vs-tokens",
         title: "Cookies vs tokens",
         hook: "Where to keep a session, and which attacks can read it from each place.",
@@ -451,7 +459,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 49,
+        number: 50,
         slug: "authentication-vs-authorization",
         title: "Authentication vs authorization",
         hook: "Checking who someone is, then what they can access, and the bug when the second check is missing.",
@@ -459,7 +467,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 50,
+        number: 51,
         slug: "cors",
         title: "CORS",
         hook: "Why the browser blocks some cross-origin requests, and the headers that allow them.",
@@ -467,7 +475,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 51,
+        number: 52,
         slug: "cross-site-scripting-xss",
         title: "Cross-site scripting (XSS)",
         hook: "How user input ends up running as script in another user's browser, and how escaping stops it.",
@@ -475,7 +483,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 52,
+        number: 53,
         slug: "cross-site-request-forgery-csrf",
         title: "Cross-site request forgery (CSRF)",
         hook: "How another site can send a request with your user's cookies, and how to reject it.",
@@ -483,7 +491,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 53,
+        number: 54,
         slug: "sql-injection",
         title: "SQL injection",
         hook: "How input pasted into a query changes what the query does, and why parameters prevent it.",
@@ -491,7 +499,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 54,
+        number: 55,
         slug: "keeping-secrets-secret",
         title: "Keeping secrets secret",
         hook: "Keeping API keys out of git, logs and the browser bundle.",
@@ -499,7 +507,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 55,
+        number: 56,
         slug: "oauth-and-sign-in-with-google",
         title: 'OAuth and "Sign in with Google"',
         hook: 'How "Sign in with Google" lets an app confirm who you are without seeing your password.',
@@ -514,7 +522,7 @@ const entries = [
     description: "Making pages load fast and stay fast.",
     lessons: [
       {
-        number: 56,
+        number: 57,
         slug: "rendering-strategies",
         title: "Rendering strategies",
         hook: "Client, server and static rendering, and what hydration costs.",
@@ -522,7 +530,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 57,
+        number: 58,
         slug: "http-caching-headers",
         title: "HTTP caching headers",
         hook: "Cache-Control and ETags, and which caches may store a response.",
@@ -530,7 +538,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 58,
+        number: 59,
         slug: "cdns",
         title: "CDNs",
         hook: "Serving files from servers close to your users.",
@@ -538,7 +546,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 59,
+        number: 60,
         slug: "measuring-performance",
         title: "Measuring performance",
         hook: "Core Web Vitals, lab and field data, and why a developer laptop is not a typical device.",
@@ -546,7 +554,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 60,
+        number: 61,
         slug: "bundle-size-and-code-splitting",
         title: "Bundle size and code splitting",
         hook: "Splitting JavaScript so each page loads only the code it needs.",
@@ -561,7 +569,7 @@ const entries = [
     description: "Staying correct when networks fail and traffic grows.",
     lessons: [
       {
-        number: 61,
+        number: 62,
         slug: "timeouts",
         title: "Timeouts",
         hook: "Why every network call needs a timeout, and what a missing one does to a server.",
@@ -569,7 +577,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 62,
+        number: 63,
         slug: "retries-with-backoff-and-jitter",
         title: "Retries with backoff and jitter",
         hook: "Retrying with growing, randomized delays so retries don't overload the server.",
@@ -577,7 +585,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 63,
+        number: 64,
         slug: "idempotency-keys",
         title: "Idempotency keys",
         hook: "Making a request that is sent twice take effect once, such as charging a card.",
@@ -585,7 +593,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 64,
+        number: 65,
         slug: "rate-limiting",
         title: "Rate limiting",
         hook: "Token buckets and sliding windows for capping how many requests a client can make.",
@@ -593,7 +601,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 65,
+        number: 66,
         slug: "server-side-caching-and-invalidation",
         title: "Server-side caching and invalidation",
         hook: "Caching database results in Redis, and invalidating them when the data changes.",
@@ -601,7 +609,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 66,
+        number: 67,
         slug: "queues-and-background-jobs",
         title: "Queues and background jobs",
         hook: "Moving slow work to a background job so the request can return right away.",
@@ -609,7 +617,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 67,
+        number: 68,
         slug: "webhooks-and-signatures",
         title: "Webhooks and signatures",
         hook: "Receiving events from another service, and verifying their signatures.",
@@ -617,7 +625,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 68,
+        number: 69,
         slug: "load-balancing-and-horizontal-scaling",
         title: "Load balancing and horizontal scaling",
         hook: "Spreading traffic across several servers, and what changes when there is more than one.",
@@ -632,7 +640,7 @@ const entries = [
     description: "Keeping many clients in sync.",
     lessons: [
       {
-        number: 69,
+        number: 70,
         slug: "polling-vs-sse-vs-websockets",
         title: "Polling vs SSE vs WebSockets",
         hook: "Polling, long polling, server-sent events and WebSockets for getting updates from a server.",
@@ -640,7 +648,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 70,
+        number: 71,
         slug: "conflict-resolution",
         title: "Conflict resolution",
         hook: "Two edits to the same record: last write wins, and the alternatives.",
@@ -655,7 +663,7 @@ const entries = [
     description: "Tests that catch real bugs and don't cry wolf.",
     lessons: [
       {
-        number: 71,
+        number: 72,
         slug: "testing-unit-integration-and-end-to-end",
         title: "Testing: unit, integration and end-to-end",
         hook: "What unit, integration and end-to-end tests each catch, and how many of each to write.",
@@ -663,7 +671,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 72,
+        number: 73,
         slug: "mocks-and-flaky-tests",
         title: "Mocks and flaky tests",
         hook: "How mocks can hide real bugs, and the usual causes of tests that fail at random.",
@@ -678,7 +686,7 @@ const entries = [
     description: "Containers without the magic.",
     lessons: [
       {
-        number: 73,
+        number: 74,
         slug: "a-container-is-just-a-process",
         title: "A container is just a process",
         hook: "How namespaces and cgroups make an ordinary process look like its own machine.",
@@ -687,7 +695,7 @@ const entries = [
         starter: true,
       },
       {
-        number: 74,
+        number: 75,
         slug: "image-layers-and-the-build-cache",
         title: "Image layers and the build cache",
         hook: "How image layers are cached, and why changing one line rebuilds every layer after it.",
@@ -695,7 +703,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 75,
+        number: 76,
         slug: "container-networking-and-volumes",
         title: "Container networking and volumes",
         hook: "Where -p 3000:3000 sends traffic, and where data goes when a container is removed.",
@@ -710,7 +718,7 @@ const entries = [
     description: "Getting code to production and knowing what it's doing there.",
     lessons: [
       {
-        number: 76,
+        number: 77,
         slug: "ci-cd-pipelines",
         title: "CI/CD pipelines",
         hook: "Testing every push and deploying every merge automatically.",
@@ -718,7 +726,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 77,
+        number: 78,
         slug: "zero-downtime-deploys-and-rollbacks",
         title: "Zero-downtime deploys and rollbacks",
         hook: "Deploying without dropping requests, and rolling back quickly when a release is bad.",
@@ -726,7 +734,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 78,
+        number: 79,
         slug: "feature-flags",
         title: "Feature flags",
         hook: "Merging code switched off, then turning it on separately from the deploy.",
@@ -734,7 +742,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 79,
+        number: 80,
         slug: "logs-metrics-and-traces",
         title: "Logs, metrics and traces",
         hook: "Logs, metrics and traces, and what each one tells you about a running system.",
@@ -742,7 +750,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 80,
+        number: 81,
         slug: "debugging-a-production-incident",
         title: "Debugging a production incident",
         hook: "Working through a production incident, from the first alert to the postmortem.",
@@ -757,7 +765,7 @@ const entries = [
     description: "How the diagrams on this site are built.",
     lessons: [
       {
-        number: 81,
+        number: 82,
         slug: "building-interactive-svg-explainers",
         title: "Building interactive SVG explainers",
         hook: "The techniques behind the diagrams on this site.",
@@ -765,7 +773,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 82,
+        number: 83,
         slug: "animating-svg-paths",
         title: "Animating SVG paths",
         hook: "Animating SVG strokes so lines appear to draw themselves.",
@@ -773,7 +781,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 83,
+        number: 84,
         slug: "scroll-driven-diagrams",
         title: "Scroll-driven diagrams",
         hook: "Diagrams that advance as the reader scrolls.",
@@ -788,7 +796,7 @@ const entries = [
     description: "Context, tools and memory in coding agents, and repos built for them.",
     lessons: [
       {
-        number: 84,
+        number: 85,
         slug: "context-engineering",
         title: "Context engineering",
         hook: "A model only sees its context window. How to choose what goes in it and what stays out.",
@@ -796,7 +804,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 85,
+        number: 86,
         slug: "tool-use-and-mcp",
         title: "Tool use and MCP",
         hook: "How a model calls a function, and how MCP lets any app offer tools to it.",
@@ -804,7 +812,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 86,
+        number: 87,
         slug: "agent-memory",
         title: "Memory",
         hook: "Each request starts with an empty context. Ways to keep facts across sessions.",
@@ -812,7 +820,7 @@ const entries = [
         status: "planned",
       },
       {
-        number: 87,
+        number: 88,
         slug: "agent-first-repositories",
         title: "Agent-first repositories",
         hook: "Architecture rules, types, lint, tests and prose, ranked by how reliably each catches an agent's mistakes.",

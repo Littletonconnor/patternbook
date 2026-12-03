@@ -69,13 +69,13 @@ export const diagrams: Diagram[] = [
     lesson: "offset-vs-cursor-pagination",
   },
   {
-    number: "62.1",
+    number: "63.1",
     sketch: "timeline",
     title: "Retrying without a stampede",
     lesson: "retries-with-backoff-and-jitter",
   },
   {
-    number: "74.1",
+    number: "75.1",
     sketch: "structure",
     title: "Change a line, rebuild the layers",
     lesson: "image-layers-and-the-build-cache",
